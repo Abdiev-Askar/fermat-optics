@@ -1,0 +1,20 @@
+{
+  "graph_pair_relative_degrees": [
+    49.861151586580846,
+    -56.30993247402022
+  ],
+  "straight_opl_at_graph_contacts": 8.352917537782659,
+  "graph_opl": 8.360280906777316,
+  "normalized_derivatives_at_graph_contacts": [
+    -0.20559917450192589,
+    0.20551448625806193
+  ],
+  "visibility_half_angles_deg": [
+    50.768479516407744,
+    56.309932474020215
+  ],
+  "surface_grid": [
+    321,
+    321
+  ]
+}

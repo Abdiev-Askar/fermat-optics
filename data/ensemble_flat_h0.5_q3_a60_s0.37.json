@@ -1,0 +1,167 @@
+{
+  "config": {
+    "source": [
+      -3.0941016151377534,
+      2.0
+    ],
+    "target": [
+      2.491320343559642,
+      -3.0
+    ],
+    "interface_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": -4.0,
+      "ymax": 4.0
+    },
+    "cell_size": 0.5,
+    "interior_points_per_side": 3,
+    "index_above": 1.0,
+    "index_below": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      0.25,
+      0.0
+    ],
+    "continuous_contact": [
+      0.3699999999999999,
+      0.0
+    ],
+    "contact_error": 0.11999999999999988,
+    "numerical_optical_path": 9.550402069822393,
+    "continuous_optical_path": 9.51135192126215,
+    "signed_optical_path_error": 0.0390501485602428,
+    "relative_optical_path_error": 0.0041056359688414175,
+    "exact_incidence_deg": 59.99999999999999,
+    "exact_refraction_deg": 35.26438968275465,
+    "macro_incidence_deg": 59.11770863791939,
+    "macro_refraction_deg": 36.763657922123876,
+    "macro_incidence_error_deg": 0.8822913620806008,
+    "macro_refraction_error_deg": 1.4992682393692345,
+    "macro_snell_residual": 0.039549787518767254,
+    "macro_snell_residual_normalized": 0.026366525012511504,
+    "local_incidence_deg": 63.43494882292201,
+    "local_refraction_deg": 33.690067525979785,
+    "local_incidence_error_deg": 3.4349488229220118,
+    "local_refraction_error_deg": 1.574322156774859,
+    "local_snell_residual": 0.062376896662072134,
+    "local_snell_residual_normalized": 0.04158459777471476,
+    "approximate_path_hausdorff": 0.1103617954255051,
+    "interface_contact_count": 1,
+    "graph_nodes": 3083,
+    "graph_edges": 42074,
+    "attempted_cell_chords": 49984,
+    "duplicate_chords_removed": 7910,
+    "settled_nodes_total": 3188,
+    "edge_relaxations_total": 80968,
+    "build_seconds": 0.12019798400069703,
+    "solve_seconds": 0.011692806998325977,
+    "conforming_cut_cells": 0,
+    "surface_nodes": 105,
+    "rejected_interface_chords": 0
+  },
+  "case": "flat",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -3.0941016151377534,
+      2.0
+    ],
+    [
+      -3.0,
+      1.875
+    ],
+    [
+      -2.5,
+      1.625
+    ],
+    [
+      -2.25,
+      1.5
+    ],
+    [
+      -2.0,
+      1.375
+    ],
+    [
+      -1.5,
+      1.0
+    ],
+    [
+      -1.0,
+      0.75
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.125
+    ],
+    [
+      0.25,
+      0.0
+    ],
+    [
+      0.5,
+      -0.375
+    ],
+    [
+      0.625,
+      -0.5
+    ],
+    [
+      1.0,
+      -1.0
+    ],
+    [
+      1.375,
+      -1.5
+    ],
+    [
+      1.5,
+      -1.625
+    ],
+    [
+      1.75,
+      -2.0
+    ],
+    [
+      2.0,
+      -2.375
+    ],
+    [
+      2.125,
+      -2.5
+    ],
+    [
+      2.491320343559642,
+      -3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": -4.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -3.0941016151377534,
+      2.0
+    ],
+    [
+      2.491320343559642,
+      -3.0
+    ]
+  ],
+  "id": "ensemble_flat_h0.5_q3_a60_s0.37",
+  "designed_contact": [
+    0.37,
+    0.0
+  ],
+  "designed_angle_deg": 60
+}

@@ -1,0 +1,33 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Outputs from local example runs; published data remain tracked
+/results/
+/code/results/
+
+# Temporary LaTeX build files; keep PDF deliverables
+/*.aux
+/*.log
+/*.out
+/*.toc
+/*.fls
+/*.fdb_latexmk
+/*.synctex.gz
+
+# Local operating-system files
+.DS_Store
+Thumbs.db
+
+# Local packaging and test products
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+.env
+.env.*

@@ -1,0 +1,155 @@
+GEOMETRICAL OPTICS ON A MOSER LATTICE
+Askar Abdiev and Emir Anaraly Uulu
+
+Run commands from the directory containing manuscript.tex. All path
+coordinates and optical lengths use the same arbitrary unit. The recorded
+numerical environment was Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and
+Matplotlib 3.10.8. The shared solver is version 0.13.2.
+
+1. Rebuild the paper from the supplied records
+
+    python -m pip install -r requirements-paper.txt
+    python make_figures.py
+    python tools/check_paper.py
+    pdflatex manuscript.tex
+    pdflatex manuscript.tex
+
+make_figures.py writes the figures and table sources. To compile the text
+alone, use the supplied figures and tables and run just the two pdflatex
+commands. A LaTeX distribution with the packages listed in manuscript.tex
+is required. Rebuild the separate abstract with: pdflatex abstract.tex
+
+2. Regenerate the numerical records
+
+    python generate_results.py
+    python boundary_diagnostics.py
+    python generate_contact_profiles.py
+    python generate_planar_figures_data.py
+
+Then run the commands in step 1. These scripts replace the corresponding
+files in data/. Work in a copy to preserve the supplied numerical records.
+Timings may vary; compare optical lengths, coordinates and statuses.
+
+generate_results.py creates data/runs.csv and a JSON record for each named
+run. JSON includes geometry, material indices, computational bounds, unsmoothed
+path coordinates and metrics. The lattice starts at (xmin, ymin); these bounds
+and cell_size determine its placement. data/manifest.json maps run identifiers to experiment groups.
+
+  Resolution: eight geometries x three cell sizes (1, 0.5, 0.25) x three
+  node counts (1, 3, 7) = 72 configurations. The headline range is taken
+  from the h=1, q=7 records for these eight cases. The two-contact circular
+  diagnostic is separate. The three planar figure records use h=1, q=15.
+
+  Alignment: the mirror and flat interface are each tested at h=1 and 0.5,
+  q=3 and 7, incidence angles 20, 40 and 60 degrees, and horizontal shifts
+  0, 0.13, 0.37 and 0.71. This gives 96 named runs.
+
+  Circular transmission: the two-contact case uses three cell sizes and
+  two node counts (q=3, 7). It is compared with stationary rays, which need
+  not be minimum paths.
+
+The main experiment has 187 named entries but only 178 distinct graph
+configurations because some groups reuse baselines. The second two-contact
+circular geometry in boundary_diagnostics.py adds one, and the three planar
+illustrations add three, giving 182 distinct graph configurations in total.
+The one-contact example in the lower row of circle_limits is a continuous
+calculation. Contact profiles repeat existing configurations and add no new
+ones to this count.
+
+3. Read a result
+
+h is the cell side. q is the number of additional nodes on each cell side,
+giving q+1 intervals. These settings are called cell_size and
+interior_points_per_side in the JSON configuration. Each connected open
+interface portion in a cell is also divided into q+1 intervals in its native
+parameter: distance along a line, polar angle for a circle, or horizontal
+coordinate for a parabola. Nodes lie on the analytic interface. For circle
+arcs, intersections are sorted by angle and intervals classified using their
+midpoints; perimeter tangencies are retained. A circle wholly inside one
+cell uses at least four angular intervals.
+
+In data/runs.csv, opl is graph optical length, ref is the selected reference
+length, and error is (opl-ref)/ref, a fraction. Multiply by 100 for the
+percentages in the paper. Blank reference-dependent fields indicate an
+unavailable comparison. For a nonstationary boundary path, read the status
+and signed gap to a stationary reference in the JSON record. A negative
+gap is not an approximation error below the true global minimum.
+
+The local refraction residual uses the two graph edges incident at a contact;
+the macroscopic residual uses straight segments connecting the endpoints and
+selected contacts. Both use the signed mismatch in tangential optical
+momentum, take the absolute value and divide by the larger refractive index.
+Reflection residuals are angle differences in degrees. When one number is
+reported for two contacts, it is the larger error or residual.
+
+Hausdorff distances are sampled in both directions: points on one polyline
+are compared with the entire other polyline. Both paths are sampled at 60
+intervals per segment for the mirror, flat and tilted interfaces and circles
+(where a comparison exists), 80 for the prism and 100 for parabolas and
+lenses. The paper check repeats the eight baseline comparisons at 1,000
+intervals per segment, with an absolute tolerance of 1e-10.
+
+4. Reference calculations and diagnostics
+
+The mirror uses the image method. A single straight interface uses a scalar
+stationarity equation. The circle and parabola references generate polynomial
+root candidates, then check the unsquared stationarity equation and direct
+visibility. Normalized residual tolerances are 1e-10 (circle) and 1e-9
+(parabola). For each prism face pair, three bounded L-BFGS-B starts are
+followed by interior root refinement. Finite lens searches start from a
+13-by-13 grid spanning +/-0.995 times the semi-aperture; admissible roots
+must have a Euclidean norm of the two signed tangential refraction
+mismatches at most 1e-8, using unit tangents without index normalization.
+Circular transmission samples the polar angle of the entry point over
+the visible arc, then refines rays that reach the receiver. It is checked
+at 4,097, 8,193 and 16,385 sampled entry-point angles. Stability of the
+returned rays at those settings is not a proof that all roots were found.
+
+  contact_profiles.json and planar_figure_profiles.json: one-contact graph
+  costs and independent reference curves. Red samples for a contact P sum
+  the graph distances from A and B. Blue curves use straight branches. The
+  planar illustrations and their error table use the same q=15 records.
+
+  circle_limits: in the upper panels, all graph contact nodes are considered;
+  direct visibility from the exterior source is checked after selection. A
+  detour can reach an invisible contact. The lower panels use a different
+  geometry: an admissible tangent endpoint is cheaper than two stationary
+  contacts. These panels are independent tests.
+
+  sphere_path and sphere_surface: both contact sets are filtered for direct
+  visibility before graph propagation. The map shows L at entry and exit
+  angles relative to CA and CB, displayed in degrees. Derivatives use radians.
+  The main circular Hessian is computed by centered differences of the
+  analytic contact gradient with step 1e-5 rad and symmetrized before its
+  eigenvalues are computed. At the graph-selected pair, the square is the
+  length of the straight branches; the star is the recovered graph cost.
+
+  prism_vertex and lens_sharp: finite-boundary controls. The prism reference
+  approaches coincident contacts at a vertex while the graph contacts remain
+  on distinct faces. In the convex lens with curvature 0.25, near-rim graph
+  contacts have a nonzero Snell residual. These are reported separately
+  from the regular benchmark discrepancies.
+
+5. Tests and notebook checks
+
+    python -m pip install "pytest>=9,<10"
+    cd code
+    python -m pytest -q
+    cd ..
+
+To regenerate and execute all nine standalone examples:
+
+    python -m pip install nbformat ipykernel matplotlib-inline pillow
+    python tools/build_notebooks.py
+    python tools/verify_notebooks.py
+
+Each notebook is executed in a separate process and compared with the saved
+optical length at relative and absolute tolerances of 1e-11. The check
+also changes q to 3 in the mirror and two-contact circle, and sets h=0.25
+in the one-contact circle. Notebook plots are written to jupyter_examples/plots/.
+jupyter_examples/validation.json records the results.
+
+tools/check_paper.py checks the solver source hashes, reconstructs nine
+illustrated path costs, verifies the corresponding table values and checks
+the eight baseline Hausdorff distances. Its results are written to
+validation/paper_data_checks_20261019.json. See validation/README.md for the included numerical checks.

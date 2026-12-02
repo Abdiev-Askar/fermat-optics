@@ -1,0 +1,124 @@
+{
+  "config": {
+    "source": [
+      -1.0,
+      4.0
+    ],
+    "target": [
+      2.0,
+      1.0
+    ],
+    "circle_center": [
+      0.2,
+      -0.1
+    ],
+    "circle_radius": 2.35,
+    "domain": {
+      "xmin": -4.0,
+      "xmax": 5.0,
+      "ymin": -4.0,
+      "ymax": 6.0
+    },
+    "cell_size": 1.0,
+    "interior_points_per_side": 20,
+    "index_outside": 1.0,
+    "index_inside": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      2.059289196898074,
+      1.3371999451357197
+    ],
+    "continuous_contact": null,
+    "contact_error": null,
+    "numerical_optical_path": 4.577210337058684,
+    "continuous_optical_path": null,
+    "signed_optical_path_error": null,
+    "relative_optical_path_error": null,
+    "exact_incidence_deg": null,
+    "exact_refraction_deg": null,
+    "macro_incidence_deg": null,
+    "macro_refraction_deg": null,
+    "macro_incidence_error_deg": null,
+    "macro_refraction_error_deg": null,
+    "macro_snell_residual": null,
+    "macro_snell_residual_normalized": null,
+    "local_incidence_deg": 85.2753303377581,
+    "local_refraction_deg": 42.3242961192512,
+    "local_incidence_error_deg": null,
+    "local_refraction_error_deg": null,
+    "local_snell_residual": 0.013387122880854085,
+    "local_snell_residual_normalized": 0.008924748587236056,
+    "approximate_path_hausdorff": null,
+    "interface_contact_count": 1,
+    "graph_nodes": 4510,
+    "graph_edges": 293601,
+    "attempted_cell_chords": 329552,
+    "duplicate_chords_removed": 35951,
+    "settled_nodes_total": 4930,
+    "edge_relaxations_total": 542625,
+    "build_seconds": 1.6508789139988949,
+    "solve_seconds": 0.07449386000007507,
+    "conforming_cut_cells": 20,
+    "surface_nodes": 420,
+    "rejected_interface_chords": 5874,
+    "stationary_contacts": [],
+    "stationary_ray_count": 0,
+    "comparison_status": "no_stationary_ray",
+    "numerical_contact_visible": false,
+    "graph_reference_opl_difference": null
+  },
+  "case": "circle",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -1.0,
+      4.0
+    ],
+    [
+      0.0,
+      3.19047619047619
+    ],
+    [
+      0.23809523809523814,
+      3.0
+    ],
+    [
+      1.0,
+      2.3809523809523805
+    ],
+    [
+      1.428571428571428,
+      2.0
+    ],
+    [
+      2.0,
+      1.428571428571428
+    ],
+    [
+      2.059289196898074,
+      1.3371999451357197
+    ],
+    [
+      2.0,
+      1.0
+    ]
+  ],
+  "domain": {
+    "xmin": -4.0,
+    "xmax": 5.0,
+    "ymin": -4.0,
+    "ymax": 6.0
+  },
+  "endpoints": [
+    [
+      -1.0,
+      4.0
+    ],
+    [
+      2.0,
+      1.0
+    ]
+  ],
+  "id": "circle_tangent"
+}

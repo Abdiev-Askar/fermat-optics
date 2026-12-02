@@ -1,0 +1,134 @@
+[
+  {
+    "case": "mirror",
+    "notebook": "01_mirror.ipynb",
+    "opl": 8.61066416123836,
+    "matches_paper": true,
+    "figures": [
+      "01_mirror_01.png",
+      "01_mirror_02.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": true,
+    "h_change_checked": false,
+    "seconds": 2.553
+  },
+  {
+    "case": "flat",
+    "notebook": "02_flat.ipynb",
+    "opl": 10.788814202142705,
+    "matches_paper": true,
+    "figures": [
+      "02_flat_01.png",
+      "02_flat_02.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 2.699
+  },
+  {
+    "case": "tilted",
+    "notebook": "03_tilted.ipynb",
+    "opl": 10.78498201955297,
+    "matches_paper": true,
+    "figures": [
+      "03_tilted_01.png",
+      "03_tilted_02.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 1.326
+  },
+  {
+    "case": "prism",
+    "notebook": "04_prism.ipynb",
+    "opl": 11.001197595370824,
+    "matches_paper": true,
+    "figures": [
+      "04_prism_01.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 2.157
+  },
+  {
+    "case": "circle",
+    "notebook": "05_circle.ipynb",
+    "opl": 7.900048232655247,
+    "matches_paper": true,
+    "figures": [
+      "05_circle_01.png",
+      "05_circle_02.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": true,
+    "seconds": 6.848
+  },
+  {
+    "case": "sphere",
+    "notebook": "06_sphere.ipynb",
+    "opl": 8.360280906777316,
+    "matches_paper": true,
+    "figures": [
+      "06_sphere_01.png",
+      "06_sphere_02.png",
+      "06_sphere_03.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": true,
+    "h_change_checked": false,
+    "seconds": 2.551
+  },
+  {
+    "case": "parabola",
+    "notebook": "07_parabola.ipynb",
+    "opl": 14.669423716530648,
+    "matches_paper": true,
+    "figures": [
+      "07_parabola_01.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 1.411
+  },
+  {
+    "case": "lens_convex",
+    "notebook": "08_lens_convex.ipynb",
+    "opl": 16.188004836318676,
+    "matches_paper": true,
+    "figures": [
+      "08_lens_convex_01.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 1.933
+  },
+  {
+    "case": "lens_concave",
+    "notebook": "09_lens_concave.ipynb",
+    "opl": 16.196782729005474,
+    "matches_paper": true,
+    "figures": [
+      "09_lens_concave_01.png"
+    ],
+    "clean_kernel": true,
+    "kernel": "ipykernel in-process",
+    "q_change_checked": false,
+    "h_change_checked": false,
+    "seconds": 1.728
+  }
+]

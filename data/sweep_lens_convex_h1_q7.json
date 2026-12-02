@@ -1,0 +1,225 @@
+{
+  "config": {
+    "source": [
+      -1.0,
+      -5.0
+    ],
+    "target": [
+      1.0,
+      8.0
+    ],
+    "curvature": 0.02,
+    "half_thickness": 3.0,
+    "semi_aperture": 3.0,
+    "kind": "biconvex",
+    "index_outside": 1.0,
+    "index_inside": 1.5,
+    "cell_size": 1.0,
+    "interior_points_per_side": 7,
+    "margin": 0.9,
+    "mode": "through",
+    "reference_seeds": 13
+  },
+  "domain": {
+    "xmin": -4.0,
+    "xmax": 4.0,
+    "ymin": -6.0,
+    "ymax": 9.0
+  },
+  "metrics": {
+    "contacts": [
+      {
+        "point": [
+          -0.75,
+          -2.98875
+        ],
+        "faces": [
+          "lower"
+        ],
+        "arclength": 2.0268144370746373,
+        "index": 3
+      },
+      {
+        "point": [
+          -1.3877787807814457e-17,
+          3.0
+        ],
+        "faces": [
+          "upper"
+        ],
+        "arclength": 8.062345599045408,
+        "index": 9
+      }
+    ],
+    "boundary_overlaps": [],
+    "boundary_gliding_length": 0,
+    "min_rim_distance": 2.2549514748318096,
+    "rim_contact": false,
+    "graph_status": "discrete_minimum_found",
+    "route_class": "two_smooth_refractions",
+    "comparison_status": "same_route_class_comparison",
+    "transitions": [
+      {
+        "index": 3,
+        "point": [
+          -0.75,
+          -2.98875
+        ],
+        "face": "lower",
+        "local_snell_residual_normalized": 0.11560881470088057,
+        "signed_residual": -0.17341322205132084,
+        "incidence_deg": 1.7183580016552886,
+        "refraction_deg": 5.486879516919463
+      },
+      {
+        "index": 9,
+        "point": [
+          0.0,
+          3.0
+        ],
+        "face": "upper",
+        "local_snell_residual_normalized": 0.04134491152973616,
+        "signed_residual": -0.06201736729460425,
+        "incidence_deg": 7.125016348901757,
+        "refraction_deg": 7.125016348901757
+      }
+    ],
+    "extra_boundary_contacts": [],
+    "near_rim": false,
+    "near_rim_threshold": 1.5,
+    "near_box": false,
+    "min_box_distance": 1.0,
+    "numerical_optical_path": 16.188004836318676,
+    "continuous_optical_path": 16.176366596319337,
+    "graph_reference_relative_gap": 0.0007194594614335208,
+    "relative_optical_path_error": 0.0007194594614335208,
+    "local_snell_max": 0.11560881470088057,
+    "macro_snell_max": 0.03209513632691655,
+    "max_bulk_turn_deg": 7.125016348901757,
+    "maximum_contact_error": 0.09527756213067333,
+    "approximate_path_hausdorff": 0.13669698859809248,
+    "path_nodes": 15,
+    "graph_nodes": 2109,
+    "graph_edges": 54612,
+    "reference_count": 1,
+    "reference_type": "local_minimum",
+    "glass_length": 6.035531161970772,
+    "build_seconds": 0.5542247390003467,
+    "solve_seconds": 0.023775486999511486,
+    "reference_seconds": 0.06407350700101233,
+    "conforming_cut_cells": 36,
+    "rejected_interface_chords": 1612,
+    "entry_candidates": 47,
+    "exit_candidates": 47,
+    "architecture": "shared_moser_dijkstra",
+    "constraint_policy": "ordered_first_contacts"
+  },
+  "path": [
+    [
+      -1.0,
+      -5.0
+    ],
+    [
+      -0.875,
+      -4.0
+    ],
+    [
+      -0.75,
+      -3.0
+    ],
+    [
+      -0.75,
+      -2.98875
+    ],
+    [
+      -0.625,
+      -2.0
+    ],
+    [
+      -0.5,
+      -1.0
+    ],
+    [
+      -0.375,
+      0.0
+    ],
+    [
+      -0.25,
+      1.0
+    ],
+    [
+      -0.125,
+      2.0
+    ],
+    [
+      0.0,
+      3.0
+    ],
+    [
+      0.125,
+      4.0
+    ],
+    [
+      0.375,
+      5.0
+    ],
+    [
+      0.5,
+      6.0
+    ],
+    [
+      0.75,
+      7.0
+    ],
+    [
+      1.0,
+      8.0
+    ]
+  ],
+  "stationary_rays": [
+    {
+      "contacts_x": [
+        -0.6547600188316491,
+        0.07996619884437546
+      ],
+      "path": [
+        [
+          -1.0,
+          -5.0
+        ],
+        [
+          -0.6547600188316491,
+          -2.9914257863547915
+        ],
+        [
+          0.07996619884437546,
+          2.9998721081408477
+        ],
+        [
+          1.0,
+          8.0
+        ]
+      ],
+      "opl": 16.176366596319337,
+      "residual": 8.829317249657746e-12,
+      "stationary_type": "local_minimum",
+      "hessian_eigenvalues": [
+        0.2754368548416385,
+        0.846989808712748
+      ]
+    }
+  ],
+  "architecture": "shared_moser_dijkstra",
+  "case": "lens_convex",
+  "endpoints": [
+    [
+      -1.0,
+      -5.0
+    ],
+    [
+      1.0,
+      8.0
+    ]
+  ],
+  "id": "sweep_lens_convex_h1_q7"
+}

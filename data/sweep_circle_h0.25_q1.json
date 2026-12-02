@@ -1,0 +1,200 @@
+{
+  "config": {
+    "source": [
+      -5.0,
+      1.5
+    ],
+    "target": [
+      0.9,
+      -0.7
+    ],
+    "circle_center": [
+      0.2,
+      -0.1
+    ],
+    "circle_radius": 2.35,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 6.0,
+      "ymin": -5.0,
+      "ymax": 5.0
+    },
+    "cell_size": 0.25,
+    "interior_points_per_side": 1,
+    "index_outside": 1.0,
+    "index_inside": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      -2.0,
+      0.7261355820929152
+    ],
+    "continuous_contact": [
+      -2.1161751321472093,
+      0.2972817101539623
+    ],
+    "contact_error": 0.4443110451096769,
+    "numerical_optical_path": 8.02689559539245,
+    "continuous_optical_path": 7.889734999784659,
+    "signed_optical_path_error": 0.13716059560779037,
+    "relative_optical_path_error": 0.017384689804097856,
+    "exact_incidence_deg": 12.90596032898713,
+    "exact_refraction_deg": 8.56324392274692,
+    "macro_incidence_deg": 6.117568709711596,
+    "macro_refraction_deg": 5.604647177662523,
+    "macro_incidence_error_deg": 6.788391619275534,
+    "macro_refraction_error_deg": 2.9585967450843973,
+    "macro_snell_residual": 0.2530643933348794,
+    "macro_snell_residual_normalized": 0.16870959555658627,
+    "local_incidence_deg": 15.129169724473106,
+    "local_refraction_deg": 1.443447097091171,
+    "local_incidence_error_deg": 2.223209395485978,
+    "local_refraction_error_deg": 7.119796825655749,
+    "local_snell_residual": 0.2987813638318194,
+    "local_snell_residual_normalized": 0.1991875758878796,
+    "approximate_path_hausdorff": 0.48115255009507923,
+    "interface_contact_count": 1,
+    "graph_nodes": 6087,
+    "graph_edges": 43479,
+    "attempted_cell_chords": 54810,
+    "duplicate_chords_removed": 11331,
+    "settled_nodes_total": 6236,
+    "edge_relaxations_total": 84990,
+    "build_seconds": 0.2913921770013985,
+    "solve_seconds": 0.012966851001692703,
+    "conforming_cut_cells": 75,
+    "surface_nodes": 149,
+    "rejected_interface_chords": 280,
+    "stationary_contacts": [
+      [
+        -2.1161751321472093,
+        0.2972817101539623
+      ]
+    ],
+    "stationary_ray_count": 1,
+    "comparison_status": "reference_available",
+    "numerical_contact_visible": true,
+    "graph_reference_opl_difference": 0.13716059560779037
+  },
+  "case": "circle",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -5.0,
+      1.5
+    ],
+    [
+      -4.75,
+      1.5
+    ],
+    [
+      -4.5,
+      1.5
+    ],
+    [
+      -4.25,
+      1.5
+    ],
+    [
+      -4.0,
+      1.5
+    ],
+    [
+      -3.75,
+      1.5
+    ],
+    [
+      -3.5,
+      1.375
+    ],
+    [
+      -3.25,
+      1.25
+    ],
+    [
+      -3.0,
+      1.125
+    ],
+    [
+      -2.75,
+      1.0
+    ],
+    [
+      -2.5,
+      0.875
+    ],
+    [
+      -2.25,
+      0.75
+    ],
+    [
+      -2.0,
+      0.7261355820929152
+    ],
+    [
+      -1.75,
+      0.625
+    ],
+    [
+      -1.5,
+      0.5
+    ],
+    [
+      -1.25,
+      0.375
+    ],
+    [
+      -1.0,
+      0.25
+    ],
+    [
+      -0.75,
+      0.125
+    ],
+    [
+      -0.5,
+      0.0
+    ],
+    [
+      -0.25,
+      -0.125
+    ],
+    [
+      0.0,
+      -0.25
+    ],
+    [
+      0.25,
+      -0.375
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      0.75,
+      -0.625
+    ],
+    [
+      0.9,
+      -0.7
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 6.0,
+    "ymin": -5.0,
+    "ymax": 5.0
+  },
+  "endpoints": [
+    [
+      -5.0,
+      1.5
+    ],
+    [
+      0.9,
+      -0.7
+    ]
+  ],
+  "id": "sweep_circle_h0.25_q1"
+}

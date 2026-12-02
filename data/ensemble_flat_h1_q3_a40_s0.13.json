@@ -1,0 +1,119 @@
+{
+  "config": {
+    "source": [
+      -1.5481992623545597,
+      2.0
+    ],
+    "target": [
+      1.5528364041210643,
+      -3.0
+    ],
+    "interface_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": -4.0,
+      "ymax": 4.0
+    },
+    "cell_size": 1.0,
+    "interior_points_per_side": 3,
+    "index_above": 1.0,
+    "index_below": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      0.0,
+      0.0
+    ],
+    "continuous_contact": [
+      0.13,
+      0.0
+    ],
+    "contact_error": 0.13,
+    "numerical_optical_path": 7.600606623160728,
+    "continuous_optical_path": 7.591280693799501,
+    "signed_optical_path_error": 0.009325929361227558,
+    "relative_optical_path_error": 0.001228505404739533,
+    "exact_incidence_deg": 40.00000000000001,
+    "exact_refraction_deg": 25.373993939179396,
+    "macro_incidence_deg": 37.74344075909542,
+    "macro_refraction_deg": 27.366632275467165,
+    "macro_incidence_error_deg": 2.256559240904588,
+    "macro_refraction_error_deg": 1.9926383362877707,
+    "macro_snell_residual": 0.07739723812012722,
+    "macro_snell_residual_normalized": 0.05159815874675148,
+    "local_incidence_deg": 36.86989764584401,
+    "local_refraction_deg": 26.565051177077994,
+    "local_incidence_error_deg": 3.1301023541559903,
+    "local_refraction_error_deg": 1.191057237898597,
+    "local_snell_residual": 0.07082039324993694,
+    "local_snell_residual_normalized": 0.04721359549995796,
+    "approximate_path_hausdorff": 0.11627553482998897,
+    "interface_contact_count": 1,
+    "graph_nodes": 815,
+    "graph_edges": 10664,
+    "attempted_cell_chords": 12544,
+    "duplicate_chords_removed": 1880,
+    "settled_nodes_total": 868,
+    "edge_relaxations_total": 19734,
+    "build_seconds": 0.01963965799950529,
+    "solve_seconds": 0.0022051330015528947,
+    "conforming_cut_cells": 0,
+    "surface_nodes": 53,
+    "rejected_interface_chords": 0
+  },
+  "case": "flat",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -1.5481992623545597,
+      2.0
+    ],
+    [
+      -1.0,
+      1.25
+    ],
+    [
+      -0.75,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      -1.0
+    ],
+    [
+      1.0,
+      -2.0
+    ],
+    [
+      1.5528364041210643,
+      -3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": -4.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -1.5481992623545597,
+      2.0
+    ],
+    [
+      1.5528364041210643,
+      -3.0
+    ]
+  ],
+  "id": "ensemble_flat_h1_q3_a40_s0.13",
+  "designed_contact": [
+    0.13,
+    0.0
+  ],
+  "designed_angle_deg": 40
+}

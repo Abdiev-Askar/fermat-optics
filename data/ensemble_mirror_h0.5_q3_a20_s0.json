@@ -1,0 +1,127 @@
+{
+  "config": {
+    "source": [
+      -0.7279404685324047,
+      2.0
+    ],
+    "target": [
+      1.091910702798607,
+      3.0
+    ],
+    "mirror_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": 0.0,
+      "ymax": 4.0
+    },
+    "cell_size": 0.5,
+    "interior_points_per_side": 3,
+    "refractive_index": 1.0
+  },
+  "metrics": {
+    "numerical_contact": [
+      -0.125,
+      0.0
+    ],
+    "analytic_contact": [
+      0.0,
+      0.0
+    ],
+    "contact_error": 0.125,
+    "numerical_optical_path": 5.3493663725572445,
+    "analytic_optical_path": 5.320888862379561,
+    "signed_optical_path_error": 0.02847751017768374,
+    "relative_optical_path_error": 0.005352021234465002,
+    "macro_incidence_deg": 16.776495696360058,
+    "macro_reflection_deg": 22.07929012982712,
+    "macro_angle_residual_deg": 5.302794433467059,
+    "local_incidence_deg": 14.036243467926484,
+    "local_reflection_deg": 14.036243467926484,
+    "local_angle_residual_deg": 0.0,
+    "approximate_path_hausdorff": 0.17101007166283436,
+    "mirror_contact_count": 1,
+    "graph_nodes": 1595,
+    "graph_edges": 21194,
+    "attempted_cell_chords": 25024,
+    "duplicate_chords_removed": 3830,
+    "settled_nodes_total": 3190,
+    "edge_relaxations_total": 81076,
+    "build_seconds": 0.06953616100145155,
+    "solve_seconds": 0.013673721001396189
+  },
+  "case": "mirror",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -0.7279404685324047,
+      2.0
+    ],
+    [
+      -0.5,
+      1.5
+    ],
+    [
+      -0.375,
+      1.0
+    ],
+    [
+      -0.25,
+      0.5
+    ],
+    [
+      -0.125,
+      0.0
+    ],
+    [
+      0.0,
+      0.5
+    ],
+    [
+      0.25,
+      1.0
+    ],
+    [
+      0.5,
+      1.5
+    ],
+    [
+      0.75,
+      2.0
+    ],
+    [
+      0.875,
+      2.5
+    ],
+    [
+      1.0,
+      2.75
+    ],
+    [
+      1.091910702798607,
+      3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": 0.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -0.7279404685324047,
+      2.0
+    ],
+    [
+      1.091910702798607,
+      3.0
+    ]
+  ],
+  "id": "ensemble_mirror_h0.5_q3_a20_s0",
+  "designed_contact": [
+    0.0,
+    0.0
+  ],
+  "designed_angle_deg": 20
+}

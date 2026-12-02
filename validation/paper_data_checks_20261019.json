@@ -1,0 +1,120 @@
+{
+  "solver_core_hashes_verified": true,
+  "figure_table_records": [
+    {
+      "record": "figure_mirror_h1_q15",
+      "h": 1,
+      "q": 15,
+      "recovered_opl": 8.604296484286053,
+      "cost_error_percent": 0.022914934999938248,
+      "table_verified": true
+    },
+    {
+      "record": "figure_flat_h1_q15",
+      "h": 1,
+      "q": 15,
+      "recovered_opl": 10.78033307528559,
+      "cost_error_percent": 0.021149591034925433,
+      "table_verified": true
+    },
+    {
+      "record": "figure_tilted_h1_q15",
+      "h": 1,
+      "q": 15,
+      "recovered_opl": 10.781043946901287,
+      "cost_error_percent": 0.027745138289068202,
+      "table_verified": true
+    },
+    {
+      "record": "prism",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 11.001197595370824,
+      "cost_error_percent": 0.09257348106662408,
+      "table_verified": true
+    },
+    {
+      "record": "prism_lower_left",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 11.665269053411592,
+      "cost_error_percent": 0.07397251255681557,
+      "table_verified": true
+    },
+    {
+      "record": "circle",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 7.900048232655247,
+      "cost_error_percent": 0.1307171010289852,
+      "table_verified": true
+    },
+    {
+      "record": "parabola",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 14.669423716530648,
+      "cost_error_percent": 0.12469164316475678,
+      "table_verified": true
+    },
+    {
+      "record": "lens_convex",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 16.188004836318676,
+      "cost_error_percent": 0.07194594614335208,
+      "table_verified": true
+    },
+    {
+      "record": "lens_concave",
+      "h": 1,
+      "q": 7,
+      "recovered_opl": 16.196782729005474,
+      "cost_error_percent": 0.07474228892272615,
+      "table_verified": true
+    }
+  ],
+  "baseline_hausdorff_checks": [
+    {
+      "record": "mirror",
+      "stored": 0.11624763874381933,
+      "intervals_1000": 0.11624763874381933
+    },
+    {
+      "record": "flat",
+      "stored": 0.09742490573170032,
+      "intervals_1000": 0.0974249057317002
+    },
+    {
+      "record": "tilted",
+      "stored": 0.04220258648527013,
+      "intervals_1000": 0.042202586485270095
+    },
+    {
+      "record": "prism",
+      "stored": 0.09550756440947232,
+      "intervals_1000": 0.09550756440947232
+    },
+    {
+      "record": "circle",
+      "stored": 0.07655250501382597,
+      "intervals_1000": 0.07655250501382596
+    },
+    {
+      "record": "parabola",
+      "stored": 0.14398895247564117,
+      "intervals_1000": 0.14398895247564134
+    },
+    {
+      "record": "lens_convex",
+      "stored": 0.13669698859809248,
+      "intervals_1000": 0.13669698859809248
+    },
+    {
+      "record": "lens_concave",
+      "stored": 0.16572058399959003,
+      "intervals_1000": 0.16572058399959
+    }
+  ],
+  "prism_single_pair_and_near_vertex_interpretations_verified": true
+}

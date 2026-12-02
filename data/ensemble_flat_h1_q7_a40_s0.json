@@ -1,0 +1,119 @@
+{
+  "config": {
+    "source": [
+      -1.6781992623545599,
+      2.0
+    ],
+    "target": [
+      1.4228364041210644,
+      -3.0
+    ],
+    "interface_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": -4.0,
+      "ymax": 4.0
+    },
+    "cell_size": 1.0,
+    "interior_points_per_side": 7,
+    "index_above": 1.0,
+    "index_below": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      0.0,
+      0.0
+    ],
+    "continuous_contact": [
+      1.1102230246251557e-16,
+      0.0
+    ],
+    "contact_error": 1.1102230246251557e-16,
+    "numerical_optical_path": 7.595287581423623,
+    "continuous_optical_path": 7.591280693799501,
+    "signed_optical_path_error": 0.004006887624122157,
+    "relative_optical_path_error": 0.0005278276203638408,
+    "exact_incidence_deg": 40.00000000000001,
+    "exact_refraction_deg": 25.373993939179396,
+    "macro_incidence_deg": 40.00000000000001,
+    "macro_refraction_deg": 25.373993939179396,
+    "macro_incidence_error_deg": 0.0,
+    "macro_refraction_error_deg": 0.0,
+    "macro_snell_residual": 0.0,
+    "macro_snell_residual_normalized": 0.0,
+    "local_incidence_deg": 41.18592516570965,
+    "local_refraction_deg": 26.565051177077994,
+    "local_incidence_error_deg": 1.185925165709643,
+    "local_refraction_error_deg": 1.191057237898597,
+    "local_snell_residual": 0.012315785381418864,
+    "local_snell_residual_normalized": 0.008210523587612576,
+    "approximate_path_hausdorff": 0.046479743519053,
+    "interface_contact_count": 1,
+    "graph_nodes": 1731,
+    "graph_edges": 44962,
+    "attempted_cell_chords": 51712,
+    "duplicate_chords_removed": 6750,
+    "settled_nodes_total": 1836,
+    "edge_relaxations_total": 83798,
+    "build_seconds": 0.10533445100008976,
+    "solve_seconds": 0.009545086999423802,
+    "conforming_cut_cells": 0,
+    "surface_nodes": 105,
+    "rejected_interface_chords": 0
+  },
+  "case": "flat",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -1.6781992623545599,
+      2.0
+    ],
+    [
+      -1.0,
+      1.125
+    ],
+    [
+      -0.875,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      -1.0
+    ],
+    [
+      1.0,
+      -2.0
+    ],
+    [
+      1.4228364041210644,
+      -3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": -4.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -1.6781992623545599,
+      2.0
+    ],
+    [
+      1.4228364041210644,
+      -3.0
+    ]
+  ],
+  "id": "ensemble_flat_h1_q7_a40_s0",
+  "designed_contact": [
+    0.0,
+    0.0
+  ],
+  "designed_angle_deg": 40
+}

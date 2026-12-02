@@ -1,0 +1,130 @@
+{
+  "config": {
+    "source": [
+      -3.0,
+      2.0
+    ],
+    "target": [
+      4.0,
+      -3.0
+    ],
+    "interface_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": -4.0,
+      "ymax": 4.0
+    },
+    "cell_size": 1.0,
+    "interior_points_per_side": 3,
+    "index_above": 1.0,
+    "index_below": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      1.75,
+      0.0
+    ],
+    "continuous_contact": [
+      1.6730462391354561,
+      0.0
+    ],
+    "contact_error": 0.07695376086454386,
+    "numerical_optical_path": 10.815271416074008,
+    "continuous_optical_path": 10.778053561035906,
+    "signed_optical_path_error": 0.0372178550381026,
+    "relative_optical_path_error": 0.003453114685999528,
+    "exact_incidence_deg": 66.82973627911589,
+    "exact_refraction_deg": 37.7989891521175,
+    "macro_incidence_deg": 67.16634582208245,
+    "macro_refraction_deg": 36.86989764584401,
+    "macro_incidence_error_deg": 0.3366095429665659,
+    "macro_refraction_error_deg": 0.9290915062734862,
+    "macro_snell_residual": 0.02163537513806535,
+    "macro_snell_residual_normalized": 0.014423583425376899,
+    "local_incidence_deg": 71.56505117707799,
+    "local_refraction_deg": 45.00000000000001,
+    "local_incidence_error_deg": 4.735314897962103,
+    "local_refraction_error_deg": 7.201010847882505,
+    "local_snell_residual": 0.11197687372930742,
+    "local_snell_residual_normalized": 0.07465124915287162,
+    "approximate_path_hausdorff": 0.13241001169954003,
+    "interface_contact_count": 1,
+    "graph_nodes": 813,
+    "graph_edges": 10610,
+    "attempted_cell_chords": 12480,
+    "duplicate_chords_removed": 1870,
+    "settled_nodes_total": 866,
+    "edge_relaxations_total": 19626,
+    "build_seconds": 0.018869976000132738,
+    "solve_seconds": 0.0021778830014227424,
+    "conforming_cut_cells": 0,
+    "surface_nodes": 53,
+    "rejected_interface_chords": 0
+  },
+  "case": "flat",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -3.0,
+      2.0
+    ],
+    [
+      -2.0,
+      1.5
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.75
+    ],
+    [
+      1.0,
+      0.25
+    ],
+    [
+      1.75,
+      0.0
+    ],
+    [
+      2.0,
+      -0.25
+    ],
+    [
+      2.5,
+      -1.0
+    ],
+    [
+      3.0,
+      -1.75
+    ],
+    [
+      3.25,
+      -2.0
+    ],
+    [
+      4.0,
+      -3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": -4.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -3.0,
+      2.0
+    ],
+    [
+      4.0,
+      -3.0
+    ]
+  ],
+  "id": "sweep_flat_h1_q3"
+}

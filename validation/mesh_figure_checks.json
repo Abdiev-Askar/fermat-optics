@@ -1,0 +1,65 @@
+{
+  "cell_size": 1,
+  "q": 3,
+  "grid_nodes": 16,
+  "all_graph_nodes": 21,
+  "geometrically_admissible_edges": 130,
+  "shown_one_contact_edges": 120,
+  "omitted_absorbing_to_absorbing_edges": 10,
+  "graph_source": "Shared Moser constructor, version 0.13.2",
+  "interface_nodes": [
+    [
+      0.0,
+      0.43
+    ],
+    [
+      0.25,
+      0.2425
+    ],
+    [
+      0.5,
+      0.18
+    ],
+    [
+      0.75,
+      0.2425
+    ],
+    [
+      1.0,
+      0.43
+    ]
+  ],
+  "selected_node": 0,
+  "selected_point": [
+    0.0,
+    0.25
+  ],
+  "candidate_connections": 20,
+  "kept_neighbor_ids": [
+    3,
+    6,
+    9,
+    12,
+    14,
+    16,
+    17
+  ],
+  "rejected_neighbor_ids": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    13,
+    15,
+    18,
+    19,
+    20
+  ],
+  "kept_connections": 7,
+  "rejected_connections": 13,
+  "geometry_assertions": "passed"
+}

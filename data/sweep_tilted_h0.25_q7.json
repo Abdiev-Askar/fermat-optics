@@ -1,0 +1,258 @@
+{
+  "config": {
+    "source_local": [
+      -3.0,
+      2.0
+    ],
+    "target_local": [
+      4.0,
+      -3.0
+    ],
+    "interface_point": [
+      0.0,
+      0.0
+    ],
+    "interface_angle_deg": 23.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": -5.0,
+      "ymax": 5.0
+    },
+    "cell_size": 0.25,
+    "interior_points_per_side": 7,
+    "index_positive": 1.0,
+    "index_negative": 1.5
+  },
+  "metrics": {
+    "numerical_contact": [
+      1.5625,
+      0.6632419003275074
+    ],
+    "continuous_contact": [
+      1.5400471831745404,
+      0.6537112450321325
+    ],
+    "contact_error": 0.02439185056031831,
+    "numerical_optical_path": 10.787190054433445,
+    "continuous_optical_path": 10.778053561035907,
+    "signed_optical_path_error": 0.009136493397537748,
+    "relative_optical_path_error": 0.00084769419133037,
+    "exact_incidence_deg": 66.82973627911589,
+    "exact_refraction_deg": 37.798989152117485,
+    "macro_incidence_deg": 66.93744155789678,
+    "macro_refraction_deg": 37.50698280814135,
+    "macro_incidence_error_deg": 0.10770527878088722,
+    "macro_refraction_error_deg": 0.2920063439761369,
+    "macro_snell_residual": 0.006790515511101991,
+    "macro_snell_residual_normalized": 0.004527010340734661,
+    "local_incidence_deg": 73.38316196499659,
+    "local_refraction_deg": 38.75130033191695,
+    "local_incidence_error_deg": 6.553425685880707,
+    "local_refraction_error_deg": 0.9523111797994609,
+    "local_snell_residual": 0.019326817891334946,
+    "local_snell_residual_normalized": 0.012884545260889965,
+    "approximate_path_hausdorff": 0.035665799811185575,
+    "interface_contact_count": 1,
+    "graph_nodes": 32523,
+    "graph_edges": 895804,
+    "attempted_cell_chords": 1044449,
+    "duplicate_chords_removed": 148645,
+    "settled_nodes_total": 33108,
+    "edge_relaxations_total": 1765955,
+    "build_seconds": 3.233054178999737,
+    "solve_seconds": 0.25210519199754344,
+    "conforming_cut_cells": 73,
+    "surface_nodes": 585,
+    "rejected_interface_chords": 0
+  },
+  "case": "tilted",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -3.5429768173358687,
+      0.6688163214370595
+    ],
+    [
+      -3.5,
+      0.65625
+    ],
+    [
+      -3.25,
+      0.65625
+    ],
+    [
+      -3.0,
+      0.65625
+    ],
+    [
+      -2.75,
+      0.65625
+    ],
+    [
+      -2.5,
+      0.65625
+    ],
+    [
+      -2.25,
+      0.65625
+    ],
+    [
+      -2.0,
+      0.65625
+    ],
+    [
+      -1.75,
+      0.65625
+    ],
+    [
+      -1.5,
+      0.65625
+    ],
+    [
+      -1.25,
+      0.65625
+    ],
+    [
+      -1.0,
+      0.65625
+    ],
+    [
+      -0.75,
+      0.65625
+    ],
+    [
+      -0.5,
+      0.65625
+    ],
+    [
+      -0.25,
+      0.65625
+    ],
+    [
+      0.0,
+      0.65625
+    ],
+    [
+      0.25,
+      0.65625
+    ],
+    [
+      0.5,
+      0.65625
+    ],
+    [
+      0.75,
+      0.65625
+    ],
+    [
+      1.0,
+      0.65625
+    ],
+    [
+      1.25,
+      0.65625
+    ],
+    [
+      1.5,
+      0.65625
+    ],
+    [
+      1.5625,
+      0.6632419003275074
+    ],
+    [
+      1.75,
+      0.5625
+    ],
+    [
+      1.875,
+      0.5
+    ],
+    [
+      2.0,
+      0.4375
+    ],
+    [
+      2.25,
+      0.28125
+    ],
+    [
+      2.3125,
+      0.25
+    ],
+    [
+      2.5,
+      0.15625
+    ],
+    [
+      2.75,
+      0.0
+    ],
+    [
+      3.0,
+      -0.15625
+    ],
+    [
+      3.1875,
+      -0.25
+    ],
+    [
+      3.25,
+      -0.28125
+    ],
+    [
+      3.5,
+      -0.4375
+    ],
+    [
+      3.625,
+      -0.5
+    ],
+    [
+      3.75,
+      -0.5625
+    ],
+    [
+      4.0,
+      -0.71875
+    ],
+    [
+      4.0625,
+      -0.75
+    ],
+    [
+      4.25,
+      -0.84375
+    ],
+    [
+      4.5,
+      -1.0
+    ],
+    [
+      4.75,
+      -1.125
+    ],
+    [
+      4.854212799277583,
+      -1.198590046400226
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": -5.0,
+    "ymax": 5.0
+  },
+  "endpoints": [
+    [
+      -3.5429768173358687,
+      0.6688163214370595
+    ],
+    [
+      4.854212799277583,
+      -1.198590046400226
+    ]
+  ],
+  "id": "sweep_tilted_h0.25_q7"
+}

@@ -1,0 +1,63 @@
+{
+  "existing_unique_graph_configurations": 182,
+  "existing_record_files": 190,
+  "main_unique_graph_configurations": 178,
+  "main_named_records": 187,
+  "notebook_sources": [
+    {
+      "notebook": "01_mirror.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "02_flat.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "03_tilted.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "04_prism.ipynb",
+      "modules": 15,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "05_circle.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "06_sphere.ipynb",
+      "modules": 13,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "07_parabola.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "08_lens_convex.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    },
+    {
+      "notebook": "09_lens_concave.ipynb",
+      "modules": 16,
+      "sources_match": true,
+      "script_matches": true
+    }
+  ],
+  "additional_nested_boundary_graph_configurations": 1
+}

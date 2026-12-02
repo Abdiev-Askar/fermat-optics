@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fermat-optics"
+version = "0.13.2"
+description = "Shared Moser-Dijkstra optical path benchmarks"
+requires-python = ">=3.10"
+authors = [{name = "Askar Abdiev"}, {name = "Emir Anaraly uulu"}]
+dependencies = ["numpy>=1.23", "scipy>=1.9", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fermat_optics*"]

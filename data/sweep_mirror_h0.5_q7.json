@@ -1,0 +1,158 @@
+{
+  "config": {
+    "source": [
+      -3.0,
+      2.0
+    ],
+    "target": [
+      4.0,
+      3.0
+    ],
+    "mirror_y": 0.0,
+    "domain": {
+      "xmin": -6.0,
+      "xmax": 7.0,
+      "ymin": 0.0,
+      "ymax": 4.0
+    },
+    "cell_size": 0.5,
+    "interior_points_per_side": 7,
+    "refractive_index": 1.0
+  },
+  "metrics": {
+    "numerical_contact": [
+      -0.25,
+      0.0
+    ],
+    "analytic_contact": [
+      -0.19999999999999973,
+      0.0
+    ],
+    "contact_error": 0.050000000000000266,
+    "numerical_optical_path": 8.61066416123836,
+    "analytic_optical_path": 8.602325267042627,
+    "signed_optical_path_error": 0.008338894195732749,
+    "relative_optical_path_error": 0.000969376759988472,
+    "macro_incidence_deg": 53.9726266148964,
+    "macro_reflection_deg": 54.78240703180729,
+    "macro_angle_residual_deg": 0.8097804169108882,
+    "local_incidence_deg": 53.13010235415599,
+    "local_reflection_deg": 53.13010235415599,
+    "local_angle_residual_deg": 0.0,
+    "approximate_path_hausdorff": 0.05812381937190977,
+    "mirror_contact_count": 1,
+    "graph_nodes": 3393,
+    "graph_edges": 89416,
+    "attempted_cell_chords": 103168,
+    "duplicate_chords_removed": 13752,
+    "settled_nodes_total": 6786,
+    "edge_relaxations_total": 343556,
+    "build_seconds": 0.18810786299945903,
+    "solve_seconds": 0.04055914499986102
+  },
+  "case": "mirror",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -3.0,
+      2.0
+    ],
+    [
+      -2.5,
+      1.625
+    ],
+    [
+      -2.3125,
+      1.5
+    ],
+    [
+      -2.0,
+      1.25
+    ],
+    [
+      -1.6875,
+      1.0
+    ],
+    [
+      -1.5,
+      0.875
+    ],
+    [
+      -1.0,
+      0.5
+    ],
+    [
+      -0.5,
+      0.1875
+    ],
+    [
+      -0.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.1875
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      1.0,
+      0.875
+    ],
+    [
+      1.1875,
+      1.0
+    ],
+    [
+      1.5,
+      1.25
+    ],
+    [
+      1.8125,
+      1.5
+    ],
+    [
+      2.0,
+      1.625
+    ],
+    [
+      2.5,
+      2.0
+    ],
+    [
+      3.0,
+      2.3125
+    ],
+    [
+      3.25,
+      2.5
+    ],
+    [
+      3.5,
+      2.6875
+    ],
+    [
+      4.0,
+      3.0
+    ]
+  ],
+  "domain": {
+    "xmin": -6.0,
+    "xmax": 7.0,
+    "ymin": 0.0,
+    "ymax": 4.0
+  },
+  "endpoints": [
+    [
+      -3.0,
+      2.0
+    ],
+    [
+      4.0,
+      3.0
+    ]
+  ],
+  "id": "sweep_mirror_h0.5_q7"
+}

@@ -1,0 +1,29 @@
+{
+  "tables": {
+    "curved_metrics.tex": true,
+    "planar_metrics.tex": true,
+    "circle_metrics_resolution.tex": true,
+    "lens_metrics.tex": true,
+    "sphere_resolution.tex": true,
+    "graph_sizes.tex": true,
+    "baseline.tex": true,
+    "planar_figure_values.tex": true,
+    "boundary_values.tex": true,
+    "ensemble.tex": true,
+    "sphere_rays.tex": true,
+    "values.tex": true,
+    "prism_metrics.tex": true,
+    "resolution.tex": true
+  },
+  "figures": {
+    "sphere_path.pdf": true,
+    "curved_regular.pdf": true,
+    "sphere_surface.pdf": true,
+    "prism.pdf": true,
+    "planar.pdf": true,
+    "resolution.pdf": true,
+    "mesh.pdf": true,
+    "circle_limits.pdf": true,
+    "lens.pdf": true
+  }
+}

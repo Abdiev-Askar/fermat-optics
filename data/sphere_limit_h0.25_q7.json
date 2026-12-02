@@ -1,0 +1,296 @@
+{
+  "config": {
+    "source": [
+      -3.0,
+      1.0
+    ],
+    "target": [
+      3.0,
+      -2.0
+    ],
+    "center": [
+      0.0,
+      0.0
+    ],
+    "radius": 2.0,
+    "index_outside": 1.0,
+    "index_inside": 1.5,
+    "cell_size": 0.25,
+    "interior_points_per_side": 7,
+    "margin": 1.0,
+    "reference_samples": 4097
+  },
+  "domain": {
+    "xmin": -4.0,
+    "xmax": 4.0,
+    "ymin": -3.0,
+    "ymax": 3.0
+  },
+  "metrics": {
+    "comparison_status": "graph_cost_below_stationary_reference",
+    "reference_method": "independent scalar shooting; numerical search, not completeness proof",
+    "stationary_ray_count": 3,
+    "reference_samples": 4097,
+    "entry": {
+      "contact": [
+        -1.6929339632083817,
+        -1.0648824330486262
+      ],
+      "macro_incidence_deg": 89.83682645546027,
+      "macro_refraction_deg": 61.08527343168618,
+      "macro_snell_residual_normalized": 0.2086763182844411,
+      "local_incidence_deg": 80.83795434235985,
+      "local_refraction_deg": 64.6082046529194,
+      "local_snell_residual_normalized": 0.24523540081302464
+    },
+    "exit": {
+      "contact": [
+        0.0,
+        -2.0
+      ],
+      "macro_incidence_deg": 61.08527343168618,
+      "macro_refraction_deg": 90.0,
+      "macro_snell_residual_normalized": 0.2086736147451719,
+      "local_incidence_deg": 57.9946167919165,
+      "local_refraction_deg": 90.0,
+      "local_snell_residual_normalized": 0.18133163733842128
+    },
+    "numerical_optical_path": 8.350273540520693,
+    "segment_optical_paths": [
+      2.4458847859685697,
+      2.904388754552123,
+      3.0
+    ],
+    "continuous_optical_path": 8.622784412609787,
+    "continuous_entry": [
+      -1.9960226278865985,
+      0.12607009544169379
+    ],
+    "continuous_exit": [
+      1.2473697277772582,
+      -1.5633517717471301
+    ],
+    "reference_stationarity_residual": 2.5905203907920318e-15,
+    "graph_reference_opl_difference": -0.27251087208909475,
+    "relative_optical_path_error": null,
+    "entry_contact_error": null,
+    "exit_contact_error": null,
+    "approximate_path_hausdorff": null,
+    "entry_contact_count": 1,
+    "exit_contact_count": 1,
+    "distinct_contacts": true,
+    "base_graph_nodes": 12445,
+    "base_graph_edges": 335164,
+    "staged_graph_nodes": 12925,
+    "staged_graph_edges": 353716,
+    "surface_nodes": 480,
+    "entry_candidates": 140,
+    "exit_candidates": 145,
+    "build_seconds": 2.7583422860006976,
+    "solve_seconds": 0.19517355299831252,
+    "reference_seconds": 0.016291242998704547
+  },
+  "stationary_rays": [
+    {
+      "entry": [
+        -1.9960226278865985,
+        0.12607009544169379
+      ],
+      "exit": [
+        1.2473697277772582,
+        -1.5633517717471301
+      ],
+      "optical_path": 8.622784412609787,
+      "entry_angle": 3.0785157869610216,
+      "exit_angle": -0.8973483824972068,
+      "stationarity_residual": 2.5905203907920318e-15
+    },
+    {
+      "entry": [
+        -1.9962523612010348,
+        -0.12237855367380981
+      ],
+      "exit": [
+        1.0124970980074817,
+        -1.7247752394229312
+      ],
+      "optical_path": 8.625478156781323,
+      "entry_angle": -3.080365128865507,
+      "exit_angle": -1.0399671939880633,
+      "stationarity_residual": 7.401486830834377e-15
+    },
+    {
+      "entry": [
+        -0.8463285077078637,
+        1.8121059729058289
+      ],
+      "exit": [
+        1.8982255926478533,
+        0.629872685085411
+      ],
+      "optical_path": 9.635567539482413,
+      "entry_angle": 2.0077311601136065,
+      "exit_angle": 0.3203895828163712,
+      "stationarity_residual": 2.9605947323337506e-16
+    }
+  ],
+  "case": "sphere",
+  "architecture": "shared_moser_dijkstra",
+  "path": [
+    [
+      -3.0,
+      1.0
+    ],
+    [
+      -2.84375,
+      0.75
+    ],
+    [
+      -2.75,
+      0.59375
+    ],
+    [
+      -2.6875,
+      0.5
+    ],
+    [
+      -2.53125,
+      0.25
+    ],
+    [
+      -2.5,
+      0.1875
+    ],
+    [
+      -2.375,
+      0.0
+    ],
+    [
+      -2.25,
+      -0.1875
+    ],
+    [
+      -2.21875,
+      -0.25
+    ],
+    [
+      -2.0625,
+      -0.5
+    ],
+    [
+      -2.0,
+      -0.59375
+    ],
+    [
+      -1.90625,
+      -0.75
+    ],
+    [
+      -1.75,
+      -1.0
+    ],
+    [
+      -1.6929339632083817,
+      -1.0648824330486262
+    ],
+    [
+      -1.5,
+      -1.1875
+    ],
+    [
+      -1.375,
+      -1.25
+    ],
+    [
+      -1.25,
+      -1.3125
+    ],
+    [
+      -1.0,
+      -1.4375
+    ],
+    [
+      -0.875,
+      -1.5
+    ],
+    [
+      -0.75,
+      -1.5625
+    ],
+    [
+      -0.5,
+      -1.71875
+    ],
+    [
+      -0.4375,
+      -1.75
+    ],
+    [
+      -0.25,
+      -1.84375
+    ],
+    [
+      0.0,
+      -2.0
+    ],
+    [
+      0.25,
+      -2.0
+    ],
+    [
+      0.5,
+      -2.0
+    ],
+    [
+      0.75,
+      -2.0
+    ],
+    [
+      1.0,
+      -2.0
+    ],
+    [
+      1.25,
+      -2.0
+    ],
+    [
+      1.5,
+      -2.0
+    ],
+    [
+      1.75,
+      -2.0
+    ],
+    [
+      2.0,
+      -2.0
+    ],
+    [
+      2.25,
+      -2.0
+    ],
+    [
+      2.5,
+      -2.0
+    ],
+    [
+      2.75,
+      -2.0
+    ],
+    [
+      3.0,
+      -2.0
+    ]
+  ],
+  "endpoints": [
+    [
+      -3.0,
+      1.0
+    ],
+    [
+      3.0,
+      -2.0
+    ]
+  ],
+  "id": "sphere_limit_h0.25_q7"
+}

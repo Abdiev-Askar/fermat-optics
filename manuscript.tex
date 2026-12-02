@@ -1,0 +1,777 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=21mm,right=21mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,enumitem,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Abdiev and Anaraly Uulu}
+\fancyhead[R]{\small Geometrical optics on a Moser lattice}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}}
+\setlength{\textfloatsep}{10pt}\setlength{\intextsep}{9pt}
+\renewcommand{\arraystretch}{1.1}
+\setlist{nosep,leftmargin=1.5em}
+\newcommand{\norm}[1]{\left|#1\right|}
+\newcommand{\rv}[1]{\mathbf r_{#1}}
+\newcommand{\sv}[1]{\hat{\mathbf s}_{\mathrm{#1}}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\nextpage}{\clearpage}
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1 }\makeatother
+\input{tables/values}\input{tables/boundary_values}\input{tables/planar_figure_values}
+\hypersetup{pdftitle={Geometrical Optics on a Moser Lattice: A Benchmark Study of Accuracy and Stationarity},pdfauthor={Askar Abdiev and Emir Anaraly Uulu}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Geometrical Optics\\[3pt] on a Moser Lattice}\\[5pt]
+{\large A Benchmark Study of Accuracy and Stationarity}\\[8pt]
+{\large Askar Abdiev \qquad Emir Anaraly Uulu}\\[5pt]
+November 2026
+\end{center}
+\vspace{0mm}
+\begin{abstract}\noindent
+\input{abstract_body}
+\end{abstract}
+
+\section{Introduction}
+We study reflection and refraction using Arunthong et al.'s square-cell Moser
+construction \cite{arunthong}. Nodes on cell sides are connected by straight
+segments, or chords, weighted by optical length; additional nodes lie on
+interfaces. Defining geometry separately lets us use the same solver for
+different optical systems.
+
+Dijkstra's algorithm finds a minimum-cost graph path. Fermat's principle requires
+stationary optical length, meaning no first-order change under small path
+variations. It also admits higher-cost stationary rays, including saddles,
+which minimization does not seek. We therefore compare optical lengths and
+check the reflection or refraction law at each contact. Contact displacement
+and whole-path separation provide further measures of geometric accuracy.
+
+The study contributes:
+\begin{itemize}
+\item benchmarks using one numerical construction for a plane mirror, straight
+and curved interfaces, a prism, and finite lens sections;
+\item comparisons of optical-length, contact-position, and ray-direction accuracy
+under independent changes in cell size, node density, and endpoint alignment;
+\item one- and two-variable contact-cost plots showing the locations of
+stationary points and graph-selected boundary paths.
+\end{itemize}
+All examples are two-dimensional, with circular transmission representing a
+central section of a sphere and lenses represented by finite parabolic sections.
+
+\nextpage
+\section{Problem formulation and numerical method}
+\label{sec:method}
+\subsection{Optical length and stationary contacts}
+We consider fixed endpoints $A$ and $B$ in an isotropic medium with scalar
+refractive index $n(\mathbf r)>0$. Capital letters denote points, while
+$\rv A$, $\rv B$, and so on denote their position vectors; single bars denote
+Euclidean length. The optical length and travel time of a path
+$\gamma$ are
+\begin{equation}
+ L[\gamma]=\int_\gamma n(\mathbf r)\,\dd s,
+ \qquad T[\gamma]=\frac{L[\gamma]}{c_0},
+ \label{eq:opl}
+\end{equation}
+where $c_0$ is the speed of light in vacuum. Coordinates and optical lengths
+are expressed in a common arbitrary length unit.
+
+A stationary ray is straight within each homogeneous material. For two straight
+branches meeting at a single interface contact $P(u)$, the optical length is
+\begin{equation}
+ L(u)=n_1\norm{\rv P(u)-\rv A}
+       +n_2\norm{\rv B-\rv P(u)}.
+ \label{eq:onecost}
+\end{equation}
+Here $u$ specifies the contact position along the interface. Writing the incident
+and transmitted unit directions as
+\begin{equation}
+ \sv{in}=\frac{\rv P-\rv A}{\norm{\rv P-\rv A}},
+ \qquad
+ \sv{out}=\frac{\rv B-\rv P}{\norm{\rv B-\rv P}},
+\end{equation}
+gives
+\begin{equation}
+ \frac{\dd L}{\dd u}=
+ \bigl(n_1\sv{in}-n_2\sv{out}\bigr)\cdot
+ \frac{\dd\rv P}{\dd u}.
+ \label{eq:stationary}
+\end{equation}
+Since $\dd\rv P/\dd u$ is tangent to the interface, Fermat's condition,
+$\dd L/\dd u=0$, equates the tangential components of
+$n_1\sv{in}$ and $n_2\sv{out}$. For transmission, this gives Snell's law,
+$n_1\sin\theta_1=n_2\sin\theta_2$, with both angles measured from the
+interface normal. Applying the same condition to a reflected path gives equal
+angles of incidence and reflection.
+
+For transmission through a body, three straight branches connect $A$ to $B$
+through the entry $P(u)$ and exit $Q(v)$:
+\begin{equation}
+ L(u,v)=n_o\norm{\rv P-\rv A}
+       +n_i\norm{\rv Q-\rv P}
+       +n_o\norm{\rv B-\rv Q},
+ \label{eq:twocost}
+\end{equation}
+where $n_o$ and $n_i$ are the exterior and interior indices. The contact
+parameters vary independently, so stationarity requires
+\begin{equation}
+ \frac{\partial L}{\partial u}=0,
+ \qquad \frac{\partial L}{\partial v}=0
+ \label{eq:two_stationary}
+\end{equation}
+at the same contact pair $(u,v)$. Such a pair may be a local minimum, a local
+maximum, or a saddle point of $L(u,v)$.
+
+\subsection{Path constraints and minimization}
+The computational domain and required contact sequence define the admissible
+paths. Reflection requires a contact with the designated mirror; transmission
+through a body requires entry and exit in the prescribed order.
+
+Let $L_{\min}$ denote the infimum, or greatest lower bound, of optical length
+over all continuous paths satisfying these constraints. Dijkstra's algorithm
+finds the least optical length $L_h$ among the admissible graph paths.
+Because every graph path is also an admissible continuous path and its weights
+give its exact optical length, $L_h\geq L_{\min}$.
+
+For the straight-branch costs above, an attained global minimum satisfies
+Eqs.~\eqref{eq:stationary} and~\eqref{eq:two_stationary} if the interfaces are
+smooth, the segments have nonzero length, and the contacts can vary independently
+in both directions within their permitted ranges.
+
+A minimum at the boundary of a permitted contact range can be cheaper without
+satisfying the stationarity conditions. Thus
+$L_{\min}\leq L_h<L_{\rm stat}$ is possible, where $L_{\rm stat}$ is the
+length of an identified stationary ray. Contact residuals measure agreement
+with the reflection or refraction law.
+
+\nextpage
+\subsection{Moser lattice and interface geometry}
+\enlargethispage{\baselineskip}
+We divide the computational rectangle into square cells of side $h$. Each side
+contains $q$ additional points between its corners, giving $q+1$ intervals with
+spacing
+\begin{equation}
+ \Delta=\frac{h}{q+1}.
+ \label{eq:spacing}
+\end{equation}
+In a cell not intersected by an interface, we connect the $4(q+1)$
+boundary nodes by straight chords. Adjacent cells share nodes along their
+common side, and each edge is stored once. Endpoints that are not lattice nodes
+are inserted at their exact coordinates and connected within every cell containing them.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.84\linewidth]{figures/mesh.pdf}
+\caption{A Moser cell cut by $y=(x-0.5)^2+0.18$, with $h=1$, $q=3$.
+(a) One-contact graph; connections between interface nodes are omitted because
+each branch ends at the interface. (b) Candidate connections from node $i$:
+retained chords are grey; rejected chords crossing the interface are orange and dashed.}
+\label{fig:mesh}
+\end{figure}
+
+We divide each connected interface portion inside a cell into $q+1$ intervals,
+uniform in distance along a line, polar angle on a circle, or horizontal
+position on a parabola. For circles, we order intersections with the cell
+perimeter by angle and test each intervening arc's midpoint to identify the
+arcs inside the cell. Points where the circle is tangent to a cell side are
+also retained as nodes. All interface nodes lie on the analytic curve; their
+spacing need not be uniform along the curve. In contrast, $\Delta$ is the
+distance between neighbouring regular nodes along cell sides.
+
+Candidate chords connect grid, interface, and endpoint nodes within each cell.
+Admissible paths use chords with no interface crossings or isolated touches
+between their endpoints, even when both endpoints lie in the same material
+(Figure~\ref{fig:mesh}). Edges lying along a flat interface are unavailable
+under the contact rules. In a one-contact search, each branch ends at the
+interface. For two-contact transmission, a chord inside the body may instead
+join an entry node to an exit node.
+
+Reducing $h$ refines spatial placement; increasing $q$ adds edge directions
+and contacts. At fixed $q$, cells away from the interface repeat a finite
+set of directions, so directional error can persist. Section~\ref{sec:resolution}
+varies $h$ and $q$ independently.
+
+\subsection{Optical weights}
+For an edge $e_{ij}$, the optical weight is
+\begin{equation}
+ w_{ij}=\int_{e_{ij}}n(\mathbf r)\,\dd s=\sum_k n_k\ell_k,
+ \label{eq:weight}
+\end{equation}
+Here $n_k$ and $\ell_k$ refer to each material segment. Under the contact rules,
+traversed edges lie in one homogeneous region, with weight $n_k\ell$; paths
+change material only at interface nodes.
+
+\nextpage
+\subsection{Distance propagation and contact selection}
+One Dijkstra implementation \cite{dijkstra}, with a heap-based priority queue,
+computes minimum optical costs on the graph. During the search, $d_j$ is the
+best known cost to node $j$, updated along an edge from $i$ to $j$ as
+\begin{equation}
+ d_j\leftarrow\min\{d_j,d_i+w_{ij}\}.
+\end{equation}
+The search supports material restrictions, multiple sources, and
+\emph{absorbing} nodes: it records the arrival cost but does not extend a path
+through such a node. The search continues at other nodes. Whenever a cost
+improves, the solver stores the preceding node; following
+these links backwards reconstructs the selected path.
+
+\textbf{One contact.}
+Two searches, from $A$ and $B$, treat the interface nodes $\Gamma_h$ as
+absorbing. They give the minimum costs $d_A(P)$ and $d_B(P)$ of reaching
+each contact $P$, from which we select the smallest total:
+\begin{equation}
+ F_h(P)=d_A(P)+d_B(P),\qquad
+ P_h=\argmin_{P\in\Gamma_h}F_h(P).
+ \label{eq:onegraph}
+\end{equation}
+Each branch stops at its first interface contact, so joining the branches gives
+a one-contact path. This procedure applies to plane-mirror reflection and
+refraction at straight, circular, and parabolic interfaces.
+
+\textbf{Two contacts.}
+Let $\Gamma_{1,h}$ and $\Gamma_{2,h}$ be the permitted entry and exit sets,
+and $d_i(P,Q)$ the minimum graph cost through the interior. Define
+\begin{align}
+ D(Q)&=\min_{P\in\Gamma_{1,h}}\{d_A(P)+d_i(P,Q)\},\\
+ F_h(Q)&=D(Q)+d_B(Q),\qquad
+ Q_h=\argmin_{Q\in\Gamma_{2,h}}F_h(Q).
+ \label{eq:ordered}
+\end{align}
+For each exit $Q$, $D(Q)$ is the smallest cost of reaching it from $A$ through
+any allowed entry $P$, and we retain the entry that gives this cost. A search
+from $B$ supplies the minimum exterior cost $d_B(Q)$ for every exit. Minimizing
+$D(Q)+d_B(Q)$ over the exits then selects $Q_h$ together with its associated
+entry $P_h$.
+
+The calculation uses three searches. The first starts at $A$, and the second
+starts simultaneously at all reachable entries, initialized with their
+accumulated costs $d_A(P)$. This \emph{multi-source} search computes $D(Q)$
+for every exit in one run. The third search starts at $B$.
+
+Material restrictions and separate entry and exit states enforce the sequence
+exterior--interior--exterior.
+
+\begin{table}[H]\centering\small
+\caption{Contact sets used by the example configurations.}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}\toprule
+Problem & Permitted contacts\\\midrule
+Mirror; straight or parabolic interface & One contact among all reachable surface nodes.\\
+Circle, one contact & All surface nodes; direct visibility is checked after selection.\\
+Prism & Distinct entry/exit faces strictly visible from $A$ and $B$; all eligible face pairs are compared. Vertices are excluded.\\
+Finite lens & Lower-face entry visible from $A$ and upper-face exit visible from $B$; rim corners are excluded.\\
+Circle, two contacts & Entry and exit arcs directly visible from $A$ and $B$, filtered before propagation.\\\bottomrule
+\end{tabular}
+\label{tab:contact_policy}
+\end{table}
+The one-contact circular example allows all interface nodes to examine exterior
+detours in Section~\ref{sec:limits}; the two-contact problem restricts contacts
+to directly visible arcs.
+
+\nextpage
+\subsection{Reference solutions and accuracy measures}
+\label{sec:metrics}
+We compute continuous reference solutions independently of the graph solver.
+Our primary accuracy measures are the optical-length discrepancy and the
+residual of the reflection or refraction condition. Contact displacement and Hausdorff distance, defined
+below, measure differences in path geometry.
+
+The mirror reference uses the image method, while straight-interface refraction
+uses the scalar stationarity equation. For the circle and parabola, we find
+roots of polynomial forms of their stationarity equations, then check each candidate against
+the original unsquared equation and the geometry of both straight branches.
+
+For each prism face pair, optical length is a convex function of the contact
+parameters. We minimize it continuously within the face bounds, then check
+whether the contacts lie inside the faces or approach their endpoints.
+Lens references solve the two stationarity equations from a $13\times13$
+grid of initial guesses. Accepted roots have geometrically admissible branches
+and a combined refraction residual at most $10^{-8}$: the Euclidean norm of
+the two signed tangential mismatches, using unit tangents without index
+normalization. This differs from the normalized $R_S$ defined below.
+
+Two-contact circular references use a shooting search: we vary the polar angle
+of the entry point, trace the refracted ray, and find the rays that reach the
+receiver. Sampling checks are reported in Section~\ref{sec:sphere}; their
+stability does not prove that all stationary rays have been found. The code
+documents the reference algorithms and tolerances.
+
+Let $L_h,P_h$ denote the graph optical length and contact, and $L_*,P_*$ the
+values for the selected continuous reference. In the regular benchmarks,
+the reference is an interior minimum. We report
+\begin{equation}
+ e_L=\frac{L_h-L_*}{L_*},\qquad e_P=\norm{\rv{P_h}-\rv{P_*}}.
+ \label{eq:errors}
+\end{equation}
+For two contacts, $e_P$ is the larger entry or exit displacement. The tables
+give $100e_L$ in percent. Boundary-path comparisons instead report the signed
+cost gap $L_h-L_{\rm stat}$, without treating it as an approximation error.
+
+At a refracting contact, the normalized Snell residual is
+\begin{equation}
+ R_S=\frac{\left|n_1\sv{in}\cdot\hat{\mathbf t}
+                 -n_2\sv{out}\cdot\hat{\mathbf t}\right|}{\max(n_1,n_2)},
+ \label{eq:snell}
+\end{equation}
+where $\hat{\mathbf t}$ is the unit tangent. The normalization by
+$\max(n_1,n_2)$ leaves $R_S$ unchanged when both indices are multiplied by
+the same factor. It is a dimensionless residual of the refraction condition.
+
+The \emph{local} residual uses the graph edges immediately before and after
+the contact. The \emph{macroscopic} residual uses the straight branches
+$A\!\to\!P\!\to\!B$, or $A\!\to\!P\!\to\!Q\!\to\!B$, formed from the
+selected contacts. Reflection is assessed by $|\theta_i-\theta_r|$ in degrees
+using the same two choices of directions. For two contacts, tables report
+the larger residual.
+
+The sampled Hausdorff distance $d_H$ measures separation between the complete
+paths. For each sample point on one path, we find the nearest point anywhere
+on the other path. We repeat this in the opposite direction and take the
+largest distance. Sampling densities are listed in \texttt{REPRODUCE.txt}.
+Both $e_P$ and $d_H$ use the coordinate length unit. We compare paths with
+the same contact sequence; Section~\ref{sec:limits} examines boundary cases.
+
+\nextpage
+\section{Validation across optical geometries}
+\label{sec:examples}
+\subsection{Plane reflection and straight-interface refraction}
+The planar benchmarks test reflection, refraction, and sensitivity to grid orientation.
+
+For the mirror $y=0$, $A=(-3,2)$, $B=(4,3)$, and $n=1$.
+The reflected endpoint $B'=(4,-3)$ gives the reference: $AB'$ intersects
+the mirror at $P_*=(-0.2,0)$, with optical length $L_*=\sqrt{74}$.
+
+For refraction at $y=0$, we keep $A$ and move $B$ to $(4,-3)$, with
+$n_1=1$ above the interface and $n_2=1.5$ below it. A contact $P=(x,0)$ gives
+\begin{equation}
+L(x)=\sqrt{(x+3)^2+4}+1.5\sqrt{(4-x)^2+9}.
+\end{equation}
+Solving $L'(x)=0$ gives the reference contact $x_*\approx1.67305$.
+
+The inclined-interface test rotates the entire refraction setup by $23^\circ$
+counterclockwise about the origin, preserving the continuous optical length
+while changing alignment with the fixed grid.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.88\linewidth]{figures/planar.pdf}
+\caption{Planar benchmarks at $h=1$, $q=15$. Top: paths and contact normals.
+Bottom: continuous costs (blue) and graph samples (red), with vertical guides
+at the stationary and graph-selected contacts. For the inclined interface,
+$u$ measures distance along the line from the origin.}
+\label{fig:planar}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Errors for Figure~\ref{fig:planar}. Residuals are angle differences in degrees
+for reflection and $R_S$ for refraction.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case & $100e_L$ (\%) & $e_P$ & $d_H$ & Local & Macro\\\midrule
+\tableinput{tables/planar_metrics.tex}\bottomrule
+\end{tabular}
+\label{tab:planar_metrics}
+\end{table}
+
+For the mirror, zero local angular residual coexists with a $0.05$ contact
+error and a $0.81^\circ$ macro angle difference. For flat refraction, the
+optical-length discrepancy is $0.02115\%$ and the contact error $0.04805$.
+Rotation raises the former to $0.02775\%$ but lowers the latter to $0.02439$.
+Local angular agreement and small length errors therefore do not guarantee
+accurate contacts; grid orientation affects these measures differently.
+
+\nextpage
+\subsection{A prism: composing two finite interfaces}
+The prism tests two successive refractions at finite, inclined interfaces.
+Its triangular cross-section has vertices
+\begin{equation}
+ V_0=(-2,3-2\sqrt3),\quad V_1=(0,3),\quad V_2=(2,3-2\sqrt3),
+\end{equation}
+with $n_o=1$ outside and $n_i=1.5$ inside. We label the faces $V_0V_1$,
+$V_1V_2$, and $V_2V_0$ as $0$, $1$, and $2$, respectively. The entry face
+must be visible from $A$ and the exit face from $B$. The solver compares all
+eligible pairs of distinct faces while enforcing the entry--exit sequence.
+Figure~\ref{fig:prism}(a) uses $A=(-4,6)$ and $B=(2,-2)$, while (b) uses
+$A=(3,5)$ and $B=(-3,-4)$. Each configuration has one eligible face pair:
+$0\to2$ and $1\to2$, respectively.
+
+For each face pair, the continuous reference minimizes the three-segment
+optical length in Eq.~\eqref{eq:twocost} over both contact positions along the
+faces. Comparing it with the graph path tests joint entry and exit selection.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/prism.pdf}
+\caption{Prism transmission for two endpoint configurations at $h=1$, $q=7$.
+Dotted segments show the normals at the selected contacts.}
+\label{fig:prism}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Errors for Figure~\ref{fig:prism}, at $h=1$, $q=7$.
+Contact errors and $R_S$ are the larger values at entry and exit.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case: faces & $100e_L$ (\%) & $e_P$ & $d_H$ & Local $R_S$ & Macro $R_S$\\\midrule
+\tableinput{tables/prism_metrics.tex}\bottomrule
+\end{tabular}
+\label{tab:prism_metrics}
+\end{table}
+
+Both configurations have optical-length discrepancies below $0.1\%$, yet
+their maximum local Snell residuals remain near $0.08$. Accurate total
+optical length therefore coexists with appreciable deviations from the
+refraction condition at the contacts.
+
+\nextpage
+\subsection{Single curved interfaces}
+The circle and parabola test refraction at curved interfaces, whose normals
+vary with contact position. The circle has centre $C=(0.2,-0.1)$, radius
+$R=2.35$, $A=(-5,1.5)$, and $B=(0.9,-0.7)$, with indices $1$ outside and
+$1.5$ inside. For the parabola $y=x^2$, we use $A=(-3,10)$ and $B=(3,-1.5)$,
+with indices $1$ above and $1.5$ below the curve.
+
+Continuous references solve
+$\dd L/\dd u=0$ for the cost~\eqref{eq:onecost}, using polar angle for the circle
+and horizontal contact position for the parabola; both straight branches must be admissible.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.94\linewidth]{figures/curved_regular.pdf}
+\caption{Single curved-interface benchmarks. Each row pairs a trajectory with
+its continuous and discrete contact costs. The circular contact angle $\phi_{\rm rel}$ is
+measured from $CA$; for the parabola, the parameter is the horizontal contact coordinate.
+Vertical red and blue guides mark the graph and stationary contact positions.}
+\label{fig:curved}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Errors for Figure~\ref{fig:curved}, at $h=1$, $q=7$.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case & $100e_L$ (\%) & $e_P$ & $d_H$ & Local $R_S$ & Macro $R_S$\\\midrule
+\tableinput{tables/curved_metrics.tex}\bottomrule
+\end{tabular}
+\label{tab:curved_metrics}
+\end{table}
+
+For the circle, the local Snell residual $0.07761$ is about ten times the
+macroscopic value, showing the sensitivity to the final graph edge at the
+contact. For the parabola, $P_*\approx(1.00578,1.01159)$ and $P_h=(1,1)$:
+the contact error is only $0.01295$, whereas $d_H=0.144$. Accurate contact
+placement therefore does not ensure equally accurate branches.
+
+\nextpage
+\subsection{Two curved interfaces: finite lens sections}
+\label{sec:lens}
+The finite lens sections test joint entry and exit selection on two curved faces:
+\begin{equation}
+ y_-(x)=-d+sax^2,\qquad y_+(x)=d-sax^2,\qquad |x|\leq b.
+ \label{eq:lens}
+\end{equation}
+Here $d=b=3$, $a=0.02$, and vertical side walls close the region at $x=\pm b$.
+The choices $s=1$ and $s=-1$ give biconvex and biconcave sections, respectively. We use
+$A=(-1,-5)$, $B=(1,8)$, $n_o=1$, and $n_i=1.5$, with entry through the lower
+curved face and exit through the upper face.
+
+The independent reference solves
+Eq.~\eqref{eq:two_stationary} for both contact positions, retaining roots with
+geometrically admissible straight branches.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/lens.pdf}
+\caption{Finite parabolic lens sections at $h=1$, $q=7$. The search selects
+contacts on the lower and upper faces jointly while enforcing the entry--exit sequence.}
+\label{fig:lens}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Errors for Figure~\ref{fig:lens}, at $h=1$, $q=7$.
+Contact errors and residuals are the larger values at the two contacts.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Shape & $100e_L$ (\%) & $e_P$ & $d_H$ & Local $R_S$ & Macro $R_S$\\\midrule
+\tableinput{tables/lens_metrics.tex}\bottomrule
+\end{tabular}
+\label{tab:lens_metrics}
+\end{table}
+
+Changing the faces from convex to concave leaves the relative optical-length
+error near $0.07\%$, while increasing the larger contact displacement from
+$0.0953$ to $0.1557$. For both lenses, the Snell residual computed from the
+adjacent graph edges exceeds that computed from the straight segments joining
+the endpoints and contacts (Table~\ref{tab:lens_metrics}).
+
+\nextpage
+\section{Resolution and accuracy}
+\label{sec:resolution}
+\subsection{Independent variation of cell size and node density}
+For each of the eight benchmark configurations, we vary
+$h\in\{1,0.5,0.25\}$ and $q\in\{1,3,7\}$ independently while keeping the
+endpoints, refractive indices, and computational rectangle fixed. All 72
+settings produce graph paths. Table~\ref{tab:resolution} compares values of
+$q$ across each row and values of $h$ down each group. The eight $h=1$, $q=7$ baseline discrepancies range from
+$0.0643\%$ to $0.1307\%$; the planar illustrations in Figure~\ref{fig:planar}
+use the separate $q=15$ settings listed in Table~\ref{tab:planar_metrics}.
+The prism series uses configuration (a) of Figure~\ref{fig:prism}, with
+$A=(-4,6)$, $B=(2,-2)$, entry through face 0, and exit through face 2.
+
+\begin{table}[H]\centering\small
+\caption{Relative optical-length discrepancy $100e_L$ in percent.
+The prism uses configuration (a) of Figure~\ref{fig:prism}.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & $h$ & $q=1$ & $q=3$ & $q=7$\\\midrule
+\tableinput{tables/resolution.tex}\bottomrule
+\end{tabular}
+\label{tab:resolution}
+\end{table}
+
+For all 24 combinations of geometry and cell size in Table~\ref{tab:resolution},
+increasing $q$ from 1 to 3 and then to 7 reduces the optical-length discrepancy
+at each step. Reducing $h$ at fixed $q$ has no consistent effect: for the
+mirror, the discrepancy remains $1.307\%$ at $q=1$ and $0.09694\%$ at
+$q=7$ across all three cell sizes. Smaller cells repeat the same edge
+directions away from interfaces, whereas larger $q$ adds directions.
+For curved interfaces, changing the resolution also changes the positions
+of candidate contacts.
+
+\subsection{Contact geometry and sensitivity to alignment}
+Near a nondegenerate minimum, a contact displacement $\delta u$ changes
+the continuous optical length by $\tfrac12 L''(u_*)(\delta u)^2$ to leading
+order. A separate length error may arise from the polygonal shape of the
+graph branches.
+
+\nextpage
+\begin{figure}[H]
+\centering\includegraphics[width=.78\linewidth]{figures/resolution.pdf}
+\caption{Resolution effects at fixed $h=1$ (upper left) and fixed $q=7$ (other
+panels).}
+\label{fig:resolution}
+\end{figure}
+
+For the circle at fixed $q=7$, reducing $h$ changes the optical-length
+discrepancy non-monotonically while increasing contact displacement
+(Table~\ref{tab:circle_resolution}). At $h=0.25$, the local Snell residual
+is only $4.494\times10^{-4}$, whereas the macro residual is $0.04158$.
+The adjacent graph edges can therefore closely satisfy Snell's law even
+when the overall branch directions remain less accurate.
+
+\begin{table}[H]\centering\small
+\caption{Contact and angular accuracy for the circular benchmark at fixed $q=7$.}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$h$ & $100e_L$ (\%) & $e_P$ & Local $R_S$ & Macro $R_S$\\\midrule
+\tableinput{tables/circle_metrics_resolution.tex}\bottomrule
+\end{tabular}
+\label{tab:circle_resolution}
+\end{table}
+
+To test sensitivity to grid alignment, a second series combines three
+incidence angles, $20^\circ,40^\circ,60^\circ$, with horizontal shifts
+$\delta\in\{0,0.13,0.37,0.71\}$. Repeating these twelve geometries for the
+mirror and flat interface at $h\in\{1,0.5\}$, $q\in\{3,7\}$ gives 96 runs.
+The exact contact is $(\delta,0)$, with $A=(\delta-2\tan\theta,2)$ and
+$B=(\delta+3\tan\theta',\pm3)$. Reflection uses $+3$ and
+$\theta'=\theta$; refraction uses $-3$ and
+$\sin\theta'=\sin\theta/1.5$.
+
+\begin{table}[H]\centering\small
+\caption{Medians over the twelve angle--shift geometries. The local residual
+is in degrees for reflection and dimensionless for refraction.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case & $q$ & $h$ & $100e_L$ (\%) & $e_P$ & Local residual\\\midrule
+\tableinput{tables/ensemble.tex}\bottomrule
+\end{tabular}
+\label{tab:ensemble}
+\end{table}
+
+At $q=7$, halving $h$ lowers the median length error for both systems.
+The median contact error, however, falls for the mirror ($0.0225$ to $0.005$)
+but rises for refraction ($0.005$ to $0.065$).
+
+\nextpage
+\section{When the minimum is not a stationary ray}
+\label{sec:limits}
+\subsection{One circular contact: visibility and boundary minima}
+For a circular interface, a contact $P$ is directly visible from an exterior
+point $A$ when
+\begin{equation}
+ (\rv A-\rv P)\cdot(\rv P-\rv C)\geq0.
+ \label{eq:visibility}
+\end{equation}
+The endpoints of the visible arc correspond to tangent segments from $A$.
+Figure~\ref{fig:circle_limits} distinguishes two effects: reaching a contact
+through an exterior detour, and selecting a nonstationary minimum at the
+edge of the visible contact range.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.91\linewidth]{figures/circle_limits.pdf}
+\caption{Two one-contact configurations and their corresponding cost curves.
+(a,b) $C=(0.2,-0.1)$, $R=2.35$, $A=(-1,4)$, $B=(2,1)$,
+$h=1$, $q=20$: the graph reaches contacts beyond the directly visible arc.
+(c,d) $C=(0,0)$, $R=2$, $A=(-4,0)$, $B=(1.5,1.15)$: a separate continuous
+calculation finds two stationary contacts and a cheaper tangent endpoint.
+Both examples use $n_o=1$, $n_i=1.5$. The orange diamond marks the optical
+length of the continuous tangent path.}
+\label{fig:circle_limits}
+\end{figure}
+
+In (a,b), the one-contact solver searches all surface nodes before checking
+direct visibility. It selects an exterior detour with $L_h\approx4.57721$,
+while the reference search finds no stationary path with two geometrically
+admissible straight branches. In (c,d), stationary
+contacts occur at $L\simeq7.33190$ and $L\simeq7.33650$, but the tangent
+endpoint has $L\simeq7.31440$ and $L'\ne0$. A cheaper boundary value can
+therefore coexist with stationary rays even when only one contact is unknown.
+
+\nextpage
+\subsection{Two circular contacts}
+\label{sec:sphere}
+For transmission through the circular body, we use $C=(0,0)$, $R=2$,
+$A=(-3,1)$, $B=(3,-2)$, $n_o=1$, and $n_i=1.5$. Before the ordered graph
+search, we restrict the contact sets to the directly visible arcs. At
+$h=0.5$, $q=7$, the graph-selected path has $L_h\approx8.36028$ and exits at
+$Q_h=(0,-2)$ along a tangent segment (Figure~\ref{fig:sphere_path}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/sphere_path.pdf}
+\caption{Two-contact circular transmission. The three stationary rays found,
+numbered as in Table~\ref{tab:sphere} and Figure~\ref{fig:surface}, follow
+different routes from the graph-selected boundary path. The exit detail shows the normal
+and the graph path's tangent outgoing segment.}
+\label{fig:sphere_path}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Stationary rays found for Figure~\ref{fig:sphere_path}, ordered by optical
+length. $\lambda_1,\lambda_2$ are the eigenvalues of the Hessian of $L$ with
+respect to the two contact angles in radians. The residual is the maximum
+absolute contact derivative divided by $R\max(n_o,n_i)$.}
+\begin{tabular}{@{}rrrrlr@{}}\toprule
+Ray & $L$ & $\lambda_1$ & $\lambda_2$ & Type & Residual\\\midrule
+\tableinput{tables/sphere_rays.tex}\bottomrule
+\end{tabular}
+\label{tab:sphere}
+\end{table}
+
+The shooting search found the same three stationary pairs using 4,097,
+8,193 and 16,385 sampled entry-point polar angles; this agreement does not
+establish completeness. We compute the Hessian (matrix of second derivatives)
+by centred differences of
+the analytic gradient with a step of $10^{-5}$ radians, then symmetrize it
+before finding its eigenvalues. These identify one local minimum and two
+saddles (Table~\ref{tab:sphere}). The local minimum lies inside the visible
+contact ranges but costs more than the graph-selected boundary path.
+A positive-definite Hessian therefore does not imply selection by a global
+minimum-cost search.
+
+The graph path has optical length $8.360281$, compared with $8.622784$ for
+the shortest of these three rays. At the selected contacts, the straight
+incoming and outgoing segments give Snell residuals of $0.2056$ at entry
+and $0.2055$ at exit. Even straightening each branch while keeping its
+contacts fixed therefore fails to recover a stationary ray. The graph path
+remains cheaper than the shortest identified stationary ray at all six tested
+combinations of $h\in\{1,0.5,0.25\}$ and $q\in\{3,7\}$.
+
+\nextpage
+\subsection{The two-variable contact landscape}
+Let $\phi$ and $\psi$ be the polar angles of the entry and exit, and let
+$\alpha$ and $\beta$ be the polar angles of $CA$ and $CB$. The plot uses
+relative angles $\phi_{\rm rel}=\phi-\alpha$ and
+$\psi_{\rm rel}=\psi-\beta$, with visible intervals of half-widths
+$\arccos(R/|\rv A-\rv C|)$ and $\arccos(R/|\rv B-\rv C|)$.
+Figure~\ref{fig:surface} shows $L(\phi,\psi)$ over this contact domain.
+Derivatives and Hessians use radians; plot axes show degrees.
+Stationary pairs lie at intersections of the two zero-derivative contours.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/sphere_surface.pdf}
+\caption{Map and surface of $L(\phi,\psi)$ for the configuration in
+Figure~\ref{fig:sphere_path}, sampled on a $321\times321$ grid. Numbered
+crosses mark the stationary pairs in Table~\ref{tab:sphere}; the red star
+marks the graph-selected boundary pair. On the 3D surface, the square gives the
+straight-branch optical length at that pair, while the star gives the
+slightly larger graph cost.}
+\label{fig:surface}
+\end{figure}
+
+The profile $F(\psi)=\min_\phi L(\phi,\psi)$ retains only the cheapest entry
+for each exit and can omit higher-cost stationary pairs. The contact-domain
+boundaries represent tangent entry or exit paths, where minima can have
+nonzero gradients. The red star marks the discrete graph optimum; its contact
+pair need not minimize the continuous straight-branch cost.
+
+Changing only the receiver to $B=(3,0)$ gives an interior stationary minimum
+at $L\simeq7.99183$ and a saddle at $L\simeq8.01154$. At $h=0.5$, $q=20$,
+the graph selects $L_h\simeq7.80997$. A continuous path tangent at both exterior
+contacts costs approximately $7.80298$ and has gradient $(0.56328,-0.56328)$ with respect
+to the angles in radians. This second configuration shows the same mechanism:
+a cheaper boundary path coexists with an interior stationary minimum.
+
+\nextpage
+\subsection{Contacts near finite-surface boundaries}
+\label{sec:numerical_limits}
+For the prism with $A=(-5,1)$ and $B=(0,-3)$, at $h=1$, $q=7$, the graph
+cost is $6.667444$, with contacts $P_h\simeq(-1.9665,-0.4061)$ and
+$Q_h=(-1.875,-0.4641)$ on smooth faces near $V_0$. Bounded continuous
+minimization approaches $6.567874$ as both contacts approach $V_0$ and the
+interior segment shrinks to zero. This limiting path lies at the boundary
+of the two-contact transmission class. The graph retains distinct contacts
+and has a maximum local Snell residual of $0.4624$.
+
+For the convex lens with $a=0.25$, $h=1$, $q=7$, contacts lie near the rim
+at $x\simeq-2.9786$. The graph cost $15.281215$ is below that of the identified
+stationary saddle, $16.374459$, while its maximum macroscopic Snell residual
+$0.1713$ confirms nonstationarity. These costs are reported separately from
+the regular lens errors (Table~\ref{tab:lens_metrics}).
+
+\section{Conclusions}
+A common Moser graph construction and Dijkstra solver handled reflection and
+refraction at straight and curved interfaces, with geometric rules determining
+the admissible edges and contacts. For a single contact, searches from both
+endpoints record arrival costs at the interface without propagating through
+its nodes. For transmission through a body, an interior search starts at every
+reachable entry with the cost already accumulated in reaching it.
+
+Across eight regular benchmarks at $h=1$, $q=7$, optical lengths agreed with
+continuous references to within $0.131\%$. Increasing $q$ reduced the
+optical-length discrepancy at every tested step, whereas reducing $h$ alone
+did not consistently improve accuracy. In the one-contact circular benchmark,
+the length discrepancy changed non-monotonically as $h$ decreased, while
+contact displacement increased. Optical-length, contact, and angular accuracy
+therefore need separate assessment.
+
+The circular transmission tests reveal a different limitation. Even when
+entry and exit are restricted to visible arcs, the graph can select a
+boundary path with lower optical length than the stationary rays found for
+the same endpoints. The contact map locates the graph-selected pair relative to
+the stationary pairs, and the Snell residuals show that the chosen path
+violates the refraction law at both contacts. Mesh refinement addresses
+discretization error, but cannot turn a minimum-cost search into a search
+for all stationary rays.
+
+\subsection*{Data and reproducibility}
+The accompanying archive contains the shared solver (version 0.13.2), experiment
+scripts, numerical records, plotting code, and this \LaTeX{} source. It covers
+182 distinct graph configurations and a separate continuous one-contact
+diagnostic. Each record includes the parameters, computational bounds and path
+coordinates. The grid is anchored at the rectangle's lower-left corner, so its
+placement is reproducible. Figure and table scripts read the saved records directly. The solver's
+validation suite has 121 passing tests, including checks of circular cut-cell
+topology and shared tangency nodes. Nine companion Jupyter examples use the
+same numerical core.
+
+Calculations used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8.
+\texttt{REPRODUCE.txt} provides regeneration commands and describes the
+interface sampling and validation records.
+
+\begin{thebibliography}{2}\small
+\bibitem{arunthong}
+T. Arunthong, L. Rianthakool, K. Prasanai, C. Na Takuathung, S. Chomkokard,
+W. Wongkokua, and N. Jinuntuya.
+Numerical Solutions to the Variational Problems by Dijkstra's Path-Finding
+Algorithm. \emph{Applied Sciences} \textbf{14}(22), 10674 (2024).
+\href{https://doi.org/10.3390/app142210674}{doi:10.3390/app142210674}.
+\bibitem{dijkstra}
+E. W. Dijkstra. A note on two problems in connexion with graphs.
+\emph{Numerische Mathematik} \textbf{1}, 269--271 (1959).
+\href{https://doi.org/10.1007/BF01386390}{doi:10.1007/BF01386390}.
+\end{thebibliography}
+\end{document}

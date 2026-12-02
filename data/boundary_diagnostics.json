@@ -1,0 +1,383 @@
+{
+  "one_contact": {
+    "kind": "continuous diagnostic; no graph solve",
+    "source": [
+      -4.0,
+      0.0
+    ],
+    "target": [
+      1.5,
+      1.15
+    ],
+    "center": [
+      0.0,
+      0.0
+    ],
+    "radius": 2.0,
+    "index_outside": 1.0,
+    "index_inside": 1.5,
+    "search_samples": 2049,
+    "visible_angle_bounds": [
+      2.0943951023931953,
+      4.188790204786391
+    ],
+    "stationary": [
+      {
+        "angle": 2.608124705140282,
+        "relative_angle_deg": -30.565461951659564,
+        "contact": [
+          -1.7220974442416936,
+          1.017044931424481
+        ],
+        "optical_path": 7.331897401279216,
+        "derivative": 0.0,
+        "second_derivative": 0.487956902296691,
+        "type": "local minimum"
+      },
+      {
+        "angle": 2.3603618203503918,
+        "relative_angle_deg": -44.76122957010632,
+        "contact": [
+          -1.420094760091543,
+          1.4083078045514563
+        ],
+        "optical_path": 7.336504663308224,
+        "derivative": -1.1102230246251565e-15,
+        "second_derivative": -0.4136903822119651,
+        "type": "local maximum"
+      }
+    ],
+    "tangent": {
+      "contact": [
+        -0.9999999999999996,
+        1.7320508075688774
+      ],
+      "angle": 2.0943951023931953,
+      "optical_path": 7.314395379362903,
+      "derivative": 0.1902670268698563
+    },
+    "independent_check": "unsquared polynomial-reference routine"
+  },
+  "two_contact": {
+    "kind": "graph solve and independent continuous diagnostics",
+    "config": {
+      "source": [
+        -3.0,
+        1.0
+      ],
+      "target": [
+        3.0,
+        0.0
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 2.0,
+      "index_outside": 1.0,
+      "index_inside": 1.5,
+      "cell_size": 0.5,
+      "interior_points_per_side": 20,
+      "margin": 1.0,
+      "reference_samples": 4097
+    },
+    "graph": {
+      "config": {
+        "source": [
+          -3.0,
+          1.0
+        ],
+        "target": [
+          3.0,
+          0.0
+        ],
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 2.0,
+        "index_outside": 1.0,
+        "index_inside": 1.5,
+        "cell_size": 0.5,
+        "interior_points_per_side": 20,
+        "margin": 1.0,
+        "reference_samples": 4097
+      },
+      "domain": {
+        "xmin": -4.0,
+        "xmax": 4.0,
+        "ymin": -3.0,
+        "ymax": 3.0
+      },
+      "metrics": {
+        "comparison_status": "graph_cost_below_stationary_reference",
+        "reference_method": "independent scalar shooting; numerical search, not completeness proof",
+        "stationary_ray_count": 2,
+        "reference_samples": 4097,
+        "entry": {
+          "contact": [
+            -0.7209707308827472,
+            1.8655297384953147
+          ],
+          "macro_incidence_deg": 89.66576873554355,
+          "macro_refraction_deg": 58.388244712172295,
+          "macro_snell_residual_normalized": 0.18496408712023524,
+          "local_incidence_deg": 89.24381784039572,
+          "local_refraction_deg": 60.580082358182544,
+          "local_snell_residual_normalized": 0.20443450011610756
+        },
+        "exit": {
+          "contact": [
+            1.340684973878104,
+            1.4841037028514779
+          ],
+          "macro_incidence_deg": 58.388244712172295,
+          "macro_refraction_deg": 89.71618254865551,
+          "macro_snell_residual_normalized": 0.18496092335961278,
+          "local_incidence_deg": 59.31447729313756,
+          "local_refraction_deg": 86.45843193155663,
+          "local_snell_residual_normalized": 0.19458774961146105
+        },
+        "numerical_optical_path": 7.809971358674945,
+        "segment_optical_paths": [
+          2.4378643665804636,
+          3.1452585047955997,
+          2.2268484872988816
+        ],
+        "continuous_optical_path": 7.99182527769118,
+        "continuous_entry": [
+          -1.699816146847799,
+          1.0538619771656543
+        ],
+        "continuous_exit": [
+          1.9549724895392897,
+          0.42199829993087934
+        ],
+        "reference_stationarity_residual": 7.401486830834377e-16,
+        "graph_reference_opl_difference": -0.18185391901623493,
+        "relative_optical_path_error": null,
+        "entry_contact_error": null,
+        "exit_contact_error": null,
+        "approximate_path_hausdorff": null,
+        "entry_contact_count": 1,
+        "exit_contact_count": 1,
+        "distinct_contacts": true,
+        "base_graph_nodes": 9045,
+        "base_graph_edges": 604212,
+        "staged_graph_nodes": 9633,
+        "staged_graph_edges": 660232,
+        "surface_nodes": 588,
+        "entry_candidates": 164,
+        "exit_candidates": 165,
+        "build_seconds": 4.649035082999035,
+        "solve_seconds": 0.40274940700328443,
+        "reference_seconds": 0.014669802003481891
+      },
+      "stationary_rays": [
+        {
+          "entry": [
+            -1.699816146847799,
+            1.0538619771656543
+          ],
+          "exit": [
+            1.9549724895392897,
+            0.42199829993087934
+          ],
+          "optical_path": 7.99182527769118,
+          "entry_angle": 2.5866071394808507,
+          "exit_angle": 0.21259700988033392,
+          "stationarity_residual": 7.401486830834377e-16
+        },
+        {
+          "entry": [
+            -1.3876520157840486,
+            1.440285347801076
+          ],
+          "exit": [
+            1.804603393039346,
+            0.8622102955955009
+          ],
+          "optical_path": 8.011542391255247,
+          "entry_angle": 2.3375847230516964,
+          "exit_angle": 0.4457172286951455,
+          "stationarity_residual": 1.4802973661668753e-16
+        }
+      ],
+      "case": "sphere",
+      "architecture": "shared_moser_dijkstra",
+      "path": [
+        [
+          -3.0,
+          1.0
+        ],
+        [
+          -2.5,
+          1.1904761904761898
+        ],
+        [
+          -2.0,
+          1.3809523809523805
+        ],
+        [
+          -1.6904761904761907,
+          1.5
+        ],
+        [
+          -1.5,
+          1.5714285714285712
+        ],
+        [
+          -1.0,
+          1.7619047619047619
+        ],
+        [
+          -0.7209707308827472,
+          1.8655297384953147
+        ],
+        [
+          -0.5,
+          1.833333333333333
+        ],
+        [
+          0.0,
+          1.7380952380952381
+        ],
+        [
+          0.5,
+          1.6428571428571423
+        ],
+        [
+          1.0,
+          1.5476190476190474
+        ],
+        [
+          1.2619047619047619,
+          1.5
+        ],
+        [
+          1.340684973878104,
+          1.4841037028514779
+        ],
+        [
+          1.5,
+          1.3571428571428568
+        ],
+        [
+          1.9047619047619042,
+          1.0
+        ],
+        [
+          2.0,
+          0.9047619047619047
+        ],
+        [
+          2.4523809523809517,
+          0.5
+        ],
+        [
+          2.5,
+          0.4523809523809521
+        ],
+        [
+          3.0,
+          0.0
+        ]
+      ]
+    },
+    "stationary": [
+      {
+        "entry": [
+          -1.699816146847799,
+          1.0538619771656543
+        ],
+        "exit": [
+          1.9549724895392897,
+          0.42199829993087934
+        ],
+        "optical_path": 7.99182527769118,
+        "entry_angle": 2.5866071394808507,
+        "exit_angle": 0.21259700988033392,
+        "stationarity_residual": 7.401486830834377e-16,
+        "relative_angles": [
+          -0.23323495971230024,
+          0.21259700988033403
+        ],
+        "hessian_eigenvalues": [
+          1.1303723242463914,
+          3.9310939422365845
+        ],
+        "type": "local minimum"
+      },
+      {
+        "entry": [
+          -1.3876520157840486,
+          1.440285347801076
+        ],
+        "exit": [
+          1.804603393039346,
+          0.8622102955955009
+        ],
+        "optical_path": 8.011542391255247,
+        "entry_angle": 2.3375847230516964,
+        "exit_angle": 0.4457172286951455,
+        "stationarity_residual": 1.4802973661668753e-16,
+        "relative_angles": [
+          -0.4822573761414546,
+          0.44571722869514563
+        ],
+        "hessian_eigenvalues": [
+          -0.887060399674721,
+          1.5471879571077776
+        ],
+        "type": "saddle"
+      }
+    ],
+    "graph_straight_cost": 7.808997442583435,
+    "graph_contact_gradient": [
+      0.5548922613607064,
+      -0.5548827700788389
+    ],
+    "tangent_pair": {
+      "relative_angles": [
+        -0.8860771237926137,
+        0.8410686705679303
+      ],
+      "entry": [
+        -0.7101020514433642,
+        1.8696938456699068
+      ],
+      "exit": [
+        1.3333333333333333,
+        1.4907119849998598
+      ],
+      "optical_path": 7.802980486057197,
+      "gradient": [
+        0.5632828218630374,
+        -0.5632828218630376
+      ]
+    },
+    "numerical_boundary_search": {
+      "method": "differential_evolution",
+      "seed": 5,
+      "tolerance": 1e-12,
+      "optical_path": 7.802980486059245
+    },
+    "root_cross_check": {
+      "starts": 225,
+      "retained_roots": [
+        [
+          -0.48225737872238206,
+          0.44571723014950493
+        ],
+        [
+          -0.2332349597122252,
+          0.21259700988027186
+        ]
+      ]
+    },
+    "caveat": "finite searches are not a proof of complete ray enumeration or a global bound"
+  },
+  "solver_version": "0.13.2",
+  "additional_graph_configurations": 1,
+  "script_sha256": "ce8ca5caaf566e68e2eebde97c3fdd70b6408392eb485c71eacc030ccbcdcf96"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "case": "mirror",
+    "title": "Плоское зеркало",
+    "stem": "01_mirror",
+    "modules": 16,
+    "python_lines": 4291,
+    "expected_opl": 8.61066416123836
+  },
+  {
+    "case": "flat",
+    "title": "Плоская граница: преломление",
+    "stem": "02_flat",
+    "modules": 16,
+    "python_lines": 4292,
+    "expected_opl": 10.788814202142705
+  },
+  {
+    "case": "tilted",
+    "title": "Наклонная граница",
+    "stem": "03_tilted",
+    "modules": 16,
+    "python_lines": 4293,
+    "expected_opl": 10.78498201955297
+  },
+  {
+    "case": "prism",
+    "title": "Призма: две произвольные внешние точки",
+    "stem": "04_prism",
+    "modules": 15,
+    "python_lines": 3012,
+    "expected_opl": 11.001197595370824
+  },
+  {
+    "case": "circle",
+    "title": "Круг: один вход",
+    "stem": "05_circle",
+    "modules": 16,
+    "python_lines": 4293,
+    "expected_opl": 7.900048232655247
+  },
+  {
+    "case": "sphere",
+    "title": "Круг / сечение сферы: вход и выход",
+    "stem": "06_sphere",
+    "modules": 13,
+    "python_lines": 2995,
+    "expected_opl": 8.360280906777316
+  },
+  {
+    "case": "parabola",
+    "title": "Параболическая граница",
+    "stem": "07_parabola",
+    "modules": 16,
+    "python_lines": 3025,
+    "expected_opl": 14.669423716530648
+  },
+  {
+    "case": "lens_convex",
+    "title": "Двояковыпуклая линза",
+    "stem": "08_lens_convex",
+    "modules": 16,
+    "python_lines": 3131,
+    "expected_opl": 16.188004836318676
+  },
+  {
+    "case": "lens_concave",
+    "title": "Двояковогнутая линза",
+    "stem": "09_lens_concave",
+    "modules": 16,
+    "python_lines": 3131,
+    "expected_opl": 16.196782729005474
+  }
+]
